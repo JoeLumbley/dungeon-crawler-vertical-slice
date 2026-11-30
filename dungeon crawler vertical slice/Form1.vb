@@ -36,14 +36,7 @@ Public Class Form1
     Private Const PotionHealAmount As Integer = 50
     Private Const MaxPotions As Integer = 99
 
-
-
-
-
-
     Private Const HeroSpeed As Single = 200.0F
-
-
 
     Private Const HeroAttackRange As Single = 50.0F
 
@@ -61,22 +54,6 @@ Public Class Form1
     Private Const WallImpactDamageMultiplier As Single = 0.02F
 
     Private wallImpactCooldown As Double
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     Private Const BossRadius As Single = 60.0F
     Private Const HallwayHalfWidth As Single = 180.0F
@@ -148,13 +125,6 @@ Public Class Form1
     Private ReadOnly originalMapObjects As New List(Of MapObject)
 
 
-
-
-
-
-
-
-
     Private ReadOnly Property CombatDistance As Single
         Get
             Return HeroRadius + BossRadius + HeroAttackRange
@@ -212,19 +182,13 @@ Public Class Form1
 
     Private audio As AudioController
 
-    Private WithEvents audioRestartTimer As Timer
+    Private WithEvents AudioRestartTimer As Timer
 
     Private isClosing As Boolean
 
 
-
-
-
     Private glowPulse As Single = 0.0F
     Private glowDirection As Single = 0.05F
-
-
-
 
 
     Private Const FootstepFadeMs As Integer = 100
@@ -264,40 +228,6 @@ Public Class Form1
         End If
 
     End Sub
-
-
-
-
-
-
-
-
-
-
-
-    'Private WithEvents glowTimer As New Timer With {
-    '    .Interval = 16    ' ~60 FPS
-    '}
-
-
-    'Private Sub glowTimer_Tick(sender As Object, e As EventArgs) Handles glowTimer.Tick
-
-    '    glowPulse += glowDirection
-
-    '    If glowPulse >= 1.0F Then
-    '        glowPulse = 1.0F
-    '        glowDirection = -glowDirection
-    '    ElseIf glowPulse <= 0.0F Then
-    '        glowPulse = 0.0F
-    '        glowDirection = -glowDirection
-    '    End If
-
-    '    Invalidate()
-
-    'End Sub
-
-
-
     Private Sub InitAudio()
 
         resource.CreateAudioFilesAsNeeded()
@@ -310,7 +240,7 @@ Public Class Form1
 
     Private Sub InitAudioRestartTimer()
 
-        audioRestartTimer = New Timer With {
+        AudioRestartTimer = New Timer With {
             .Interval = 180000,
             .Enabled = True
         }
@@ -319,24 +249,13 @@ Public Class Form1
 
     Private Sub AudioRestartTimer_Tick(
         sender As Object,
-        e As EventArgs) Handles audioRestartTimer.Tick
+        e As EventArgs) Handles AudioRestartTimer.Tick
 
         If isClosing Then Return
 
         audio.RestartAudioEngine()
 
     End Sub
-
-
-
-
-
-
-
-
-
-
-
 
     Protected Overrides Async Sub OnLoad(e As EventArgs)
 
@@ -388,7 +307,6 @@ Public Class Form1
         Await Task.Delay(100)
         LoadMapFile(mapPath)
 
-
         mapPath = Path.Combine(Application.StartupPath, "map2.dat")
 
         If Not File.Exists(mapPath) Then
@@ -406,52 +324,9 @@ Public Class Form1
 
         audio = New AudioController()
 
-
-
-
         InitAudio()
 
-
-
     End Sub
-
-    'Private Sub ResetGame()
-
-    '    For Each mapObject In mapObjects
-    '        If mapObject.ObjectType = MapObjectType.Hero Then
-    '            heroPos = New PointF(
-    '                mapObject.Bounds.X + mapObject.Bounds.Width / 2.0F,
-    '                mapObject.Bounds.Y + mapObject.Bounds.Height / 2.0F)
-    '            heroTarget = heroPos
-    '        ElseIf mapObject.ObjectType = MapObjectType.Boss Then
-    '            bossPos = New PointF(
-    '                mapObject.Bounds.X + mapObject.Bounds.Width / 2.0F,
-    '                mapObject.Bounds.Y + mapObject.Bounds.Height / 2.0F)
-    '        End If
-    '    Next
-
-    '    heroHealth = heroMaxHealth
-    '    bossHealth = bossMaxHealth
-    '    bossActive = False
-    '    bossAttackTimer = 0
-    '    attackCooldown = 0
-    '    heroAttackAnim = 0
-    '    heroFlashTimer = 0
-    '    bossFlashTimer = 0
-    '    bossHealthBarTimer = 0
-    '    bossMeleeTimer = 0
-    '    pendingAttack = False
-    '    activeBossRangeHandle = BossRangeHandle.None
-    '    fireballs.Clear()
-    '    damageTexts.Clear()
-
-    '    heroPotionCount = 0
-
-
-
-    '    Invalidate()
-
-    'End Sub
 
 
     Private Sub ResetGame()
@@ -512,45 +387,6 @@ Public Class Form1
         Invalidate()
 
     End Sub
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     Private ReadOnly Property ViewportOffset As PointF
         Get
