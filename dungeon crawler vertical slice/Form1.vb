@@ -889,27 +889,6 @@ Public Class Form1
         Invalidate()
     End Sub
 
-    'Private Sub UseHealthPotion()
-
-    '    If heroPotionCount <= 0 Then Return
-
-    '    If heroHealth >= heroMaxHealth Then Return
-
-    '    heroPotionCount -= 1
-
-    '    heroHealth =
-    '    Math.Min(
-    '        heroMaxHealth,
-    '        heroHealth + PotionHealAmount)
-
-    '    damageTexts.Add(New DamageText With {
-    '        .X = heroPos.X,
-    '        .Y = heroPos.Y - 50,
-    '        .Value = -PotionHealAmount,
-    '        .Lifetime = 1.0
-    '    })
-
-    'End Sub
 
     Private Sub UseHealthPotion()
 
@@ -934,11 +913,6 @@ Public Class Form1
     End Sub
 
 
-
-
-
-
-
     Private Sub RestoreMap()
 
         mapObjects.Clear()
@@ -956,31 +930,6 @@ Public Class Form1
         Next
 
     End Sub
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
     Private Sub SaveMap()
@@ -1272,10 +1221,6 @@ Public Class Form1
         MapObjectAt(worldPoint)
 
 
-
-
-
-
         If selectedMapType = MapObjectType.Hero OrElse
             selectedMapType = MapObjectType.Boss Then
 
@@ -1356,35 +1301,6 @@ Public Class Form1
 
 
 
-    'Private Function TryGetToolbarType(
-    'point As Point,
-    'ByRef objectType As MapObjectType) As Boolean
-
-    '    'For i As Integer = 0 To 7
-    '    For i As Integer = 0 To [Enum].GetValues(GetType(MapObjectType)).Length - 1
-    '        Dim button As New Rectangle(
-    '            18 + i * 104,
-    '            80,
-    '            96,
-    '            32)
-
-    '        If button.Contains(point) Then
-
-    '            objectType = CType(i, MapObjectType)
-
-    '            Return True
-
-    '        End If
-
-    '    Next
-
-    '    Return False
-
-    'End Function
-
-
-
-
     Private Function TryGetToolbarType(
     point As Point,
     ByRef objectType As MapObjectType) As Boolean
@@ -1413,12 +1329,6 @@ Public Class Form1
         Return False
 
     End Function
-
-
-
-
-
-
 
 
 
@@ -1487,71 +1397,6 @@ Public Class Form1
 
     End Sub
 
-    'Private Sub UpdateHeroMovement(dt As Double)
-
-    '    Dim dx As Single =
-    '    heroTarget.X - heroPos.X
-
-    '    Dim dy As Single =
-    '    heroTarget.Y - heroPos.Y
-
-    '    Dim distance As Single =
-    '    CSng(Math.Sqrt(dx * dx + dy * dy))
-
-    '    Dim moveDistance As Single =
-    '    HeroSpeed * CSng(dt)
-
-    '    If moveDistance > distance Then
-    '        heroPos = heroTarget
-    '    Else
-    '        heroPos.X += dx / distance * moveDistance
-    '        heroPos.Y += dy / distance * moveDistance
-    '    End If
-
-    '    ResolveBossCollision()
-    '    ResolveMapObjectCollisions()
-
-    'End Sub
-
-
-    'Private Sub UpdateHeroMovement(dt As Double)
-
-    '    Dim dx As Single =
-    '    heroTarget.X - heroPos.X
-
-    '    Dim dy As Single =
-    '    heroTarget.Y - heroPos.Y
-
-    '    Dim distance As Single =
-    '    CSng(Math.Sqrt(dx * dx + dy * dy))
-
-    '    Dim moveDistance As Single =
-    '    HeroSpeed * CSng(dt)
-
-    '    If distance > 0 Then
-
-    '        If moveDistance >= distance Then
-
-    '            heroPos = heroTarget
-
-    '        Else
-
-    '            heroPos.X += dx / distance * moveDistance
-    '            heroPos.Y += dy / distance * moveDistance
-
-    '        End If
-
-    '    End If
-
-    '    MoveHeroKnockback(dt)
-
-    '    ResolveBossCollision()
-
-    'End Sub
-
-
-
-
     Private Sub UpdateHeroMovement(dt As Double)
 
         Dim dx As Single =
@@ -1588,51 +1433,6 @@ Public Class Form1
         ResolveMapObjectCollisions()   ' <-- PUT THIS BACK
 
     End Sub
-
-
-
-    'Private Sub UpdatePotionPickups()
-
-    '    For i As Integer = mapObjects.Count - 1 To 0 Step -1
-
-    '        Dim obj = mapObjects(i)
-
-    '        If obj.ObjectType <> MapObjectType.HealthPotion Then
-    '            Continue For
-    '        End If
-
-    '        Dim center As New PointF(
-    '        obj.Bounds.X + obj.Bounds.Width / 2.0F,
-    '        obj.Bounds.Y + obj.Bounds.Height / 2.0F)
-
-    '        Dim dx As Single = center.X - heroPos.X
-    '        Dim dy As Single = center.Y - heroPos.Y
-
-    '        Dim distance As Single =
-    '        CSng(Math.Sqrt(dx * dx + dy * dy))
-
-    '        If distance <= HeroRadius + 16 Then
-
-    '            heroPotionCount =
-    '            Math.Min(MaxPotions,
-    '                     heroPotionCount + 1)
-
-    '            mapObjects.RemoveAt(i)
-
-    '            damageTexts.Add(New DamageText With {
-    '                .X = heroPos.X,
-    '                .Y = heroPos.Y - 40,
-    '                .Value = 0,
-    '                .Lifetime = 1.0
-    '            })
-
-    '        End If
-
-    '    Next
-
-    'End Sub
-
-
 
 
     Private Sub UpdatePotionPickups()
@@ -1676,88 +1476,6 @@ Public Class Form1
         Next
 
     End Sub
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    'Private Sub MoveHeroKnockback(dt As Double)
-
-    '    If heroKnockbackVelocity.X = 0 AndAlso
-    '   heroKnockbackVelocity.Y = 0 Then
-
-    '        ResolveMapObjectCollisions()
-    '        Return
-
-    '    End If
-
-    '    Dim moveX As Single =
-    '    heroKnockbackVelocity.X * CSng(dt)
-
-    '    Dim moveY As Single =
-    '    heroKnockbackVelocity.Y * CSng(dt)
-
-    '    heroPos.X += moveX
-
-    '    Dim hitX As Boolean =
-    '    ResolveHeroCollisionX()
-
-    '    heroPos.Y += moveY
-
-    '    Dim hitY As Boolean =
-    '    ResolveHeroCollisionY()
-
-    '    HandleWallImpact(hitX, hitY)
-
-    '    Dim damping As Single =
-    '    Math.Max(
-    '        0.0F,
-    '        1.0F - HeroKnockbackFriction * CSng(dt))
-
-    '    heroKnockbackVelocity.X *= damping
-    '    heroKnockbackVelocity.Y *= damping
-
-    '    If Math.Abs(heroKnockbackVelocity.X) < 5 Then
-    '        heroKnockbackVelocity.X = 0
-    '    End If
-
-    '    If Math.Abs(heroKnockbackVelocity.Y) < 5 Then
-    '        heroKnockbackVelocity.Y = 0
-    '    End If
-
-    'End Sub
 
     Private Sub MoveHeroKnockback(dt As Double)
 
@@ -1823,24 +1541,6 @@ Public Class Form1
         End If
 
     End Sub
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
     Private Sub HandleWallImpact(
@@ -1920,8 +1620,6 @@ Public Class Form1
     End Sub
 
 
-
-
     Private Function ResolveHeroCollisionX() As Boolean
 
         Dim collided As Boolean = False
@@ -1960,8 +1658,6 @@ Public Class Form1
 
     End Function
 
-
-
     Private Function ResolveHeroCollisionY() As Boolean
 
         Dim collided As Boolean = False
@@ -1999,47 +1695,6 @@ Public Class Form1
         Return collided
 
     End Function
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
     Private Sub ResolveBossCollision()
@@ -2165,17 +1820,6 @@ Public Class Form1
             .Lifetime = 1.0
         })
 
-        'If distance > 0 Then
-        '    heroPos.X += dx / distance * BossKnockbackDistance
-        '    heroPos.Y += dy / distance * BossKnockbackDistance
-        'Else
-        '    heroPos.Y += BossKnockbackDistance
-        'End If
-
-        'heroTarget = heroPos
-
-        'ResolveBossCollision()
-        'ResolveMapObjectCollisions()
 
         If distance > 0 Then
 
@@ -2192,18 +1836,6 @@ Public Class Form1
         End If
 
         heroTarget = heroPos
-
-
-
-
-
-
-
-
-
-
-
-
 
 
         If heroHealth < 0 Then
@@ -2638,56 +2270,6 @@ Public Class Form1
 
     End Sub
 
-    'Private Sub DrawEditorGrid(g As Graphics, view As PointF)
-
-    '    Using gridPen As New Pen(Color.FromArgb(70, Color.White))
-    '        Dim startX As Single = SnapToGrid(view.X) - GridSize
-    '        Dim endX As Single = view.X + ClientSize.Width / editorZoom + GridSize
-    '        Dim startY As Single = SnapToGrid(view.Y) - GridSize
-    '        Dim endY As Single = view.Y + ClientSize.Height / editorZoom + GridSize
-
-    '        For x As Single = startX To endX Step GridSize
-    '            g.DrawLine(gridPen, x, startY, x, endY)
-    '        Next
-
-    '        For y As Single = startY To endY Step GridSize
-    '            g.DrawLine(gridPen, startX, y, endX, y)
-    '        Next
-    '    End Using
-
-    'End Sub
-
-
-    'Private Sub DrawEditorGrid(g As Graphics, view As PointF)
-
-    '    Using gridPen As New Pen(Color.FromArgb(70, Color.White)),
-    '      majorGridPen As New Pen(Color.FromArgb(120, Color.LightGray))
-
-    '        Dim startX As Single = SnapToGrid(view.X) - GridSize
-    '        Dim endX As Single = view.X + ClientSize.Width / editorZoom + GridSize
-    '        Dim startY As Single = SnapToGrid(view.Y) - GridSize
-    '        Dim endY As Single = view.Y + ClientSize.Height / editorZoom + GridSize
-
-    '        Dim gridIndexX As Integer = CInt(Math.Floor(startX / GridSize))
-
-    '        For x As Single = startX To endX Step GridSize
-    '            Dim isMajor As Boolean = (gridIndexX Mod 15 = 0)
-    '            g.DrawLine(If(isMajor, majorGridPen, gridPen), x, startY, x, endY)
-    '            gridIndexX += 1
-    '        Next
-
-    '        Dim gridIndexY As Integer = CInt(Math.Floor(startY / GridSize))
-
-    '        For y As Single = startY To endY Step GridSize
-    '            Dim isMajor As Boolean = (gridIndexY Mod 15 = 0)
-    '            g.DrawLine(If(isMajor, majorGridPen, gridPen), startX, y, endX, y)
-    '            gridIndexY += 1
-    '        Next
-
-    '    End Using
-
-    'End Sub
-
 
     Private Sub DrawEditorGrid(g As Graphics, view As PointF)
 
@@ -2720,80 +2302,6 @@ Public Class Form1
     End Sub
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    'Private Sub DrawMapObjects(g As Graphics)
-
-    '    ' Floor first.
-    '    For Each mapObject In mapObjects
-
-    '        If mapObject.ObjectType = MapObjectType.Floor Then
-    '            DrawMapObject(g, mapObject)
-    '        End If
-
-    '    Next
-
-    '    ' Lights above floor.
-    '    DrawMapLights(g)
-
-    '    ' Walls, doors, columns.
-    '    For Each mapObject In mapObjects
-
-    '        Select Case mapObject.ObjectType
-
-    '            Case MapObjectType.Wall,
-    '             MapObjectType.Door,
-    '             MapObjectType.Column
-
-    '                DrawMapObject(g, mapObject)
-
-    '        End Select
-
-    '    Next
-
-    'End Sub
-
-
     Private Sub DrawMapObjects(g As Graphics)
 
         For Each mapObject In mapObjects
@@ -2823,158 +2331,6 @@ Public Class Form1
 
     End Sub
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    'Private Sub DrawMapObject(
-    'g As Graphics,
-    'mapObject As MapObject)
-
-    '    Dim fillColor As Color
-
-    '    Select Case mapObject.ObjectType
-
-    '        Case MapObjectType.Floor
-    '            fillColor = Color.FromArgb(75, 75, 75)
-
-    '        Case MapObjectType.Wall
-    '            fillColor = Color.FromArgb(64, 64, 64)
-
-    '        Case MapObjectType.Column
-    '            fillColor = Color.FromArgb(55, 55, 55)
-
-    '        Case MapObjectType.Light
-    '            fillColor = Color.Gold
-
-
-
-
-
-
-
-
-    '        Case MapObjectType.HealthPotion
-
-    '            Using brush As New SolidBrush(Color.LimeGreen)
-
-    '                g.FillEllipse(
-    '                    brush,
-    '                    mapObject.Bounds)
-
-    '            End Using
-
-    '            Using pen As New Pen(Color.White, 2)
-
-    '                g.DrawEllipse(
-    '                    pen,
-    '                    mapObject.Bounds)
-
-    '            End Using
-
-
-
-
-
-
-
-
-
-
-
-
-    '        Case Else
-
-    '            If mapEditorActive Then
-    '                fillColor = Color.Goldenrod
-    '            Else
-    '                fillColor = Color.Transparent
-    '            End If
-
-    '    End Select
-
-    '    If mapObject.ObjectType = MapObjectType.Column Then
-
-    '        Using brush As New SolidBrush(fillColor)
-    '            g.FillEllipse(brush, mapObject.Bounds)
-    '        End Using
-
-    '    ElseIf mapObject.ObjectType = MapObjectType.Light Then
-
-    '        If mapEditorActive Then
-
-    '            Using brush As New SolidBrush(Color.Gold)
-
-    '                g.FillEllipse(
-    '                brush,
-    '                mapObject.Bounds)
-
-    '            End Using
-
-    '            Using p As New Pen(Color.Yellow, 2)
-
-    '                g.DrawEllipse(
-    '                p,
-    '                mapObject.Bounds)
-
-    '            End Using
-
-    '        End If
-
-    '    Else
-
-    '        Using brush As New SolidBrush(fillColor)
-
-    '            g.FillRectangle(
-    '            brush,
-    '            mapObject.Bounds)
-
-    '        End Using
-
-    '    End If
-
-    '    If mapObject Is selectedMapObject Then
-
-    '        Using selectionPen As New Pen(Color.Lime, 3)
-
-    '            If mapObject.ObjectType = MapObjectType.Column OrElse
-    '           mapObject.ObjectType = MapObjectType.Hero OrElse
-    '           mapObject.ObjectType = MapObjectType.Boss OrElse
-    '           mapObject.ObjectType = MapObjectType.Light Then
-
-    '                g.DrawEllipse(
-    '                selectionPen,
-    '                mapObject.Bounds)
-
-    '            Else
-
-    '                g.DrawRectangle(
-    '                selectionPen,
-    '                mapObject.Bounds.X,
-    '                mapObject.Bounds.Y,
-    '                mapObject.Bounds.Width,
-    '                mapObject.Bounds.Height)
-
-    '            End If
-
-    '        End Using
-
-    '    End If
-
-    'End Sub
 
     Private Sub DrawMapObject(
     g As Graphics,
@@ -3109,10 +2465,6 @@ Public Class Form1
         End If
 
     End Sub
-
-
-
-
 
 
     Private Sub DrawMapLights(g As Graphics)
@@ -3418,135 +2770,6 @@ Public Class Form1
 
 
 
-
-
-
-
-
-
-
-        'If pointerOnBoss Then
-
-        '    Dim ringRedPen As New Pen(Color.OrangeRed, 3)
-
-        '    g.DrawEllipse(
-        '    ringRedPen,
-        '    BossBounds.X,
-        '    BossBounds.Y,
-        '    BossBounds.Width,
-        '    BossBounds.Height)
-
-
-
-
-        'Else
-
-
-
-        '    Dim ringRedPen As New Pen(Color.Black, 2)
-
-        '    g.DrawEllipse(
-        '    ringRedPen,
-        '    BossBounds.X,
-        '    BossBounds.Y,
-        '    BossBounds.Width,
-        '    BossBounds.Height)
-
-
-
-
-
-        'End If
-
-
-
-        'Using ringPen As New Pen(
-        '    If(pointerOnBoss, Color.OrangeRed, Color.Black),
-        '    If(pointerOnBoss, 3, 2)
-        ')
-
-        '    g.DrawEllipse(
-        '        ringPen,
-        '        BossBounds.X,
-        '        BossBounds.Y,
-        '        BossBounds.Width,
-        '        BossBounds.Height
-        '    )
-
-        'End Using
-
-        'If pointerOnBoss Then
-
-        '    ' Glow rings
-        '    Using glowPen1 As New Pen(Color.FromArgb(40, Color.OrangeRed), 10),
-        '  glowPen2 As New Pen(Color.FromArgb(80, Color.OrangeRed), 6),
-        '  ringPen As New Pen(Color.OrangeRed, 3)
-
-        '        g.DrawEllipse(
-        '    glowPen1,
-        '    BossBounds.X - 4,
-        '    BossBounds.Y - 4,
-        '    BossBounds.Width + 8,
-        '    BossBounds.Height + 8)
-
-        '        g.DrawEllipse(
-        '    glowPen2,
-        '    BossBounds.X - 2,
-        '    BossBounds.Y - 2,
-        '    BossBounds.Width + 4,
-        '    BossBounds.Height + 4)
-
-        '        g.DrawEllipse(
-        '    ringPen,
-        '    BossBounds)
-
-        '    End Using
-
-        'Else
-
-        '    Using ringPen As New Pen(Color.Black, 2)
-        '        g.DrawEllipse(ringPen, BossBounds)
-        '    End Using
-
-        'End If
-
-
-
-        'If pointerOnBoss Then
-
-        '    Dim alpha1 As Integer = CInt(20 + (glowPulse * 60))
-        '    Dim alpha2 As Integer = CInt(40 + (glowPulse * 80))
-
-        '    Using glowPen1 As New Pen(Color.FromArgb(alpha1, Color.OrangeRed), 10),
-        '  glowPen2 As New Pen(Color.FromArgb(alpha2, Color.OrangeRed), 6),
-        '  ringPen As New Pen(Color.OrangeRed, 3)
-
-        '        g.DrawEllipse(
-        '    glowPen1,
-        '    BossBounds.X - 4,
-        '    BossBounds.Y - 4,
-        '    BossBounds.Width + 8,
-        '    BossBounds.Height + 8)
-
-        '        g.DrawEllipse(
-        '    glowPen2,
-        '    BossBounds.X - 2,
-        '    BossBounds.Y - 2,
-        '    BossBounds.Width + 4,
-        '    BossBounds.Height + 4)
-
-        '        g.DrawEllipse(ringPen, BossBounds)
-
-        '    End Using
-
-        'Else
-
-        '    Using ringPen As New Pen(Color.Black, 2)
-        '        g.DrawEllipse(ringPen, BossBounds)
-        '    End Using
-
-        'End If
-
         If pointerOnBoss Then
 
             Dim outerAlpha As Integer =
@@ -3587,17 +2810,6 @@ Public Class Form1
             End Using
 
         End If
-
-
-
-
-
-
-
-
-
-
-
 
 
         Using f As New Font(
@@ -3890,11 +3102,6 @@ Public Class Form1
         End If
 
 
-
-
-
-
-
         Using f As New Font("Segoe UI", 12, FontStyle.Bold)
 
             g.DrawString(
@@ -3905,15 +3112,6 @@ Public Class Form1
                 60)
 
         End Using
-
-
-
-
-
-
-
-
-
 
 
     End Sub
@@ -3939,9 +3137,6 @@ Public Class Form1
             g.FillPath(brush, path)
         End Using
     End Sub
-
-
-
 
 
     Private Sub DrawMoveTarget(
@@ -3976,8 +3171,6 @@ Public Class Form1
         End Using
 
     End Sub
-
-
 
 
     Private Sub DrawBossRadius(
@@ -4233,13 +3426,7 @@ Public Class Form1
 
     End Sub
 
-
-
-
-
 End Class
-
-
 
 
 Public Enum MapObjectType
@@ -4265,14 +3452,6 @@ Public Class MapObject
     Public Property LightColor As Color = Color.Gold
 
 End Class
-
-
-
-
-
-
-
-
 
 
 Public Class DamageText
