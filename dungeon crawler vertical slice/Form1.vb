@@ -84,11 +84,32 @@ Public Class Form1
     Private bossActive As Boolean
     Private activeBossRangeHandle As BossRangeHandle
 
+    Private ReadOnly undeads As New List(Of NpcState)
+    Private selectedUndead As NpcState
+    Private activeUndeadRangeHandle As NpcRangeHandle
+
+    Private Shared ReadOnly UndeadDefinition As New NpcDefinition With {
+        .MapType = MapObjectType.Undead,
+        .DisplayName = "UNDEAD",
+        .MaxHealth = 120,
+        .Radius = 38.0F,
+        .MoveSpeed = 52.0F,
+        .SightRange = 150.0F,
+        .PreferredDistance = 0.0F,
+        .MeleeReach = 8.0F,
+        .MeleeDamage = 10,
+        .MeleeCooldown = 1.35,
+        .Color = Color.DarkOliveGreen,
+        .FlashColor = Color.White,
+        .HealthBarColor = Color.OliveDrab
+    }
+
 
     Private showBossRanges As Boolean = False
 
 
     Private pointerOnBoss As Boolean = False
+    Private pointerOnUndead As NpcState
 
     Private ReadOnly Property ResetButtonBounds As Rectangle
         Get
@@ -100,10 +121,26 @@ Public Class Form1
         End Get
     End Property
 
+    Private ReadOnly Property BossPlaced As Boolean
+        Get
+            For Each mapObject In mapObjects
+                If mapObject.ObjectType = MapObjectType.Boss Then Return True
+            Next
+
+            Return False
+        End Get
+    End Property
+
     Private Enum BossRangeHandle
         None
         Fireball
         PreferredDistance
+        Sight
+        Melee
+    End Enum
+
+    Private Enum NpcRangeHandle
+        None
         Sight
         Melee
     End Enum
@@ -113,11 +150,15 @@ Public Class Form1
 
 
     Private mapEditorActive As Boolean
+    Private selectionToolActive As Boolean = True
     Private selectedMapType As MapObjectType = MapObjectType.Wall
     Private selectedMapObject As MapObject
     Private isResizingMapObject As Boolean
+    Private isMovingMapObject As Boolean
     Private resizeStart As PointF
     Private resizeOriginalBounds As RectangleF
+    Private moveStart As PointF
+    Private moveOriginalBounds As RectangleF
     Private editorPan As PointF
     Private editorZoom As Single = 1.0F
     Private ReadOnly mapObjects As New List(Of MapObject)
@@ -141,6 +182,7 @@ Public Class Form1
 
 
     Private pendingAttack As Boolean
+    Private pendingUndead As NpcState
 
     Private attackCooldown As Double
 
@@ -227,6 +269,121 @@ Public Class Form1
 
         End If
 
+    End Sub
+
+    Private Sub DrawUndeads(g As Graphics)
+        For drawPass As Integer = 0 To 1
+            For Each undead In undeads
+                Dim drawDefeated As Boolean = drawPass = 0
+                If (undead.Health <= 0) <> drawDefeated Then Continue For
+            Dim color As Color = If(undead.Health <= 0, Color.Gray,
+                                    If(undead.FlashTimer > 0, undead.Definition.FlashColor, undead.Definition.Color))
+            Using brush As New SolidBrush(color), pen As New Pen(Color.Black, 2)
+                g.FillEllipse(brush,
+                    undead.Position.X - undead.Definition.Radius,
+                    undead.Position.Y - undead.Definition.Radius,
+                    undead.Definition.Radius * 2,
+                    undead.Definition.Radius * 2)
+                g.DrawEllipse(pen,
+                    undead.Position.X - undead.Definition.Radius,
+                    undead.Position.Y - undead.Definition.Radius,
+                    undead.Definition.Radius * 2,
+                    undead.Definition.Radius * 2)
+            End Using
+
+            Using f As New Font("Segoe UI", 9, FontStyle.Bold)
+                Dim text = undead.Definition.DisplayName
+                Dim size = g.MeasureString(text, f)
+                g.DrawString(text, f, Brushes.OliveDrab,
+                             undead.Position.X - size.Width / 2.0F,
+                             undead.Position.Y + undead.Definition.Radius + 4)
+            End Using
+
+            If pointerOnUndead Is undead AndAlso undead.Health > 0 Then
+                Dim outerAlpha As Integer = CInt(20 + glowPulse * 40)
+                Dim innerAlpha As Integer = CInt(70 + glowPulse * 80)
+                Using outerPen As New Pen(Color.FromArgb(outerAlpha, Color.YellowGreen), 10),
+                      innerPen As New Pen(Color.FromArgb(innerAlpha, Color.LightGreen), 4),
+                      ringPen As New Pen(Color.LightGreen, 2)
+                    Dim radius = undead.Definition.Radius
+                    g.DrawEllipse(outerPen,
+                                  undead.Position.X - radius - 5,
+                                  undead.Position.Y - radius - 5,
+                                  radius * 2 + 10,
+                                  radius * 2 + 10)
+                    g.DrawEllipse(innerPen,
+                                  undead.Position.X - radius - 2,
+                                  undead.Position.Y - radius - 2,
+                                  radius * 2 + 4,
+                                  radius * 2 + 4)
+                    g.DrawEllipse(ringPen,
+                                  undead.Position.X - radius,
+                                  undead.Position.Y - radius,
+                                  radius * 2,
+                                  radius * 2)
+                End Using
+            End If
+            Next
+        Next
+    End Sub
+
+    Private Sub DrawUndeadHealthBars(g As Graphics)
+        Const width As Single = 90.0F
+        Const height As Single = 9.0F
+
+        For Each undead In undeads
+            If undead.HealthBarTimer <= 0 OrElse undead.Health <= 0 Then Continue For
+            Dim x = undead.Position.X - width / 2.0F
+            Dim y = undead.Position.Y - undead.Definition.Radius - height - 5
+            Dim pct = Math.Max(0.0F, Math.Min(1.0F, CSng(undead.Health) / undead.Definition.MaxHealth))
+            g.FillRectangle(Brushes.Black, x - 1, y - 1, width + 2, height + 2)
+            Using back As New SolidBrush(Color.DarkRed), fill As New SolidBrush(undead.Definition.HealthBarColor)
+                g.FillRectangle(back, x, y, width, height)
+                g.FillRectangle(fill, x, y, width * pct, height)
+            End Using
+            g.DrawRectangle(Pens.White, x, y, width, height)
+        Next
+    End Sub
+
+    Private Sub DrawUndeadRanges(g As Graphics)
+        If Not showBossRanges OrElse selectedUndead Is Nothing Then Return
+
+        For Each undead In undeads
+            If undead IsNot selectedUndead Then Continue For
+            Using sightBrush As New SolidBrush(Color.FromArgb(12, Color.OliveDrab)),
+                  sightPen As New Pen(Color.OliveDrab, 2),
+                  meleePen As New Pen(Color.YellowGreen, 2)
+                g.FillEllipse(sightBrush,
+                    undead.Position.X - undead.Definition.SightRange,
+                    undead.Position.Y - undead.Definition.SightRange,
+                    undead.Definition.SightRange * 2,
+                    undead.Definition.SightRange * 2)
+                g.DrawEllipse(sightPen,
+                    undead.Position.X - undead.Definition.SightRange,
+                    undead.Position.Y - undead.Definition.SightRange,
+                    undead.Definition.SightRange * 2,
+                    undead.Definition.SightRange * 2)
+                Dim meleeRange = HeroRadius + undead.Definition.Radius + undead.Definition.MeleeReach
+                g.DrawEllipse(meleePen,
+                    undead.Position.X - meleeRange,
+                    undead.Position.Y - meleeRange,
+                    meleeRange * 2,
+                    meleeRange * 2)
+
+                If mapEditorActive AndAlso undead Is selectedUndead Then
+                    DrawNpcRangeHandle(g, selectedUndead, undead.Definition.SightRange, 270.0F, sightPen.Color)
+                    DrawNpcRangeHandle(g, selectedUndead, meleeRange, 90.0F, meleePen.Color)
+                End If
+            End Using
+        Next
+    End Sub
+
+    Private Sub DrawNpcRangeHandle(g As Graphics, npc As NpcState, radius As Single,
+                                   angle As Single, color As Color)
+        Dim position = GetNpcHandlePosition(npc, radius, angle)
+        Using brush As New SolidBrush(color)
+            g.FillEllipse(brush, position.X - 7, position.Y - 7, 14, 14)
+        End Using
     End Sub
     Private Sub InitAudio()
 
@@ -358,6 +515,8 @@ Public Class Form1
         heroHealth = heroMaxHealth
         bossHealth = bossMaxHealth
 
+        ResetUndeads()
+
         heroPotionCount = 0
 
         bossActive = False
@@ -378,8 +537,11 @@ Public Class Form1
         heroKnockbackVelocity = PointF.Empty
 
         pendingAttack = False
+        pendingUndead = Nothing
 
         activeBossRangeHandle = BossRangeHandle.None
+        activeUndeadRangeHandle = NpcRangeHandle.None
+        selectedUndead = Nothing
 
         fireballs.Clear()
         damageTexts.Clear()
@@ -422,14 +584,73 @@ Public Class Form1
     End Function
 
     Private Function MapObjectAt(worldPoint As PointF) As MapObject
+        Dim heroDistanceSquared As Single = DistanceSquared(heroPos, worldPoint)
+        If heroDistanceSquared <= HeroRadius * HeroRadius Then
+            Dim heroObject = FindHeroMapObject()
+            If heroObject IsNot Nothing Then Return heroObject
+        End If
+
+        If BossPlaced AndAlso BossBounds.Contains(worldPoint) Then
+            Dim bossObject = FindBossMapObject()
+            If bossObject IsNot Nothing Then Return bossObject
+        End If
+
+        For i As Integer = undeads.Count - 1 To 0 Step -1
+            Dim undead = undeads(i)
+            If DistanceSquared(undead.Position, worldPoint) <= undead.Definition.Radius * undead.Definition.Radius Then
+                Return undead.MapObject
+            End If
+        Next
+
         For i As Integer = mapObjects.Count - 1 To 0 Step -1
-            If mapObjects(i).Bounds.Contains(worldPoint) Then
+            If mapObjects(i).ObjectType <> MapObjectType.Floor AndAlso
+               mapObjects(i).Bounds.Contains(worldPoint) Then
+                Return mapObjects(i)
+            End If
+        Next
+
+        For i As Integer = mapObjects.Count - 1 To 0 Step -1
+            If mapObjects(i).ObjectType = MapObjectType.Floor AndAlso
+               mapObjects(i).Bounds.Contains(worldPoint) Then
                 Return mapObjects(i)
             End If
         Next
 
         Return Nothing
     End Function
+
+    Private Function FindHeroMapObject() As MapObject
+        For Each mapObject In mapObjects
+            If mapObject.ObjectType = MapObjectType.Hero Then Return mapObject
+        Next
+
+        Return Nothing
+    End Function
+
+    Private Function FindBossMapObject() As MapObject
+        For Each mapObject In mapObjects
+            If mapObject.ObjectType = MapObjectType.Boss Then Return mapObject
+        Next
+
+        Return Nothing
+    End Function
+
+    Private Sub SyncSelectedMapObjectPosition()
+        If selectedMapObject Is Nothing Then Return
+
+        Dim center As New PointF(
+            selectedMapObject.Bounds.X + selectedMapObject.Bounds.Width / 2.0F,
+            selectedMapObject.Bounds.Y + selectedMapObject.Bounds.Height / 2.0F)
+
+        If selectedMapObject.ObjectType = MapObjectType.Hero Then
+            heroPos = center
+            heroTarget = heroPos
+        ElseIf selectedMapObject.ObjectType = MapObjectType.Boss Then
+            bossPos = center
+        ElseIf selectedMapObject.ObjectType = MapObjectType.Undead AndAlso selectedUndead IsNot Nothing Then
+            selectedUndead.Position = center
+        End If
+    End Sub
 
     Private Sub GameLoop(
         sender As Object,
@@ -459,6 +680,7 @@ Public Class Form1
         UpdateCombat()
 
         UpdateBossAI(dt)
+        UpdateUndeadAI(dt)
 
         UpdateFireballs(dt)
 
@@ -572,15 +794,20 @@ Public Class Form1
 
         If heroHealth <= 0 Then Return
 
-        If bossHealth > 0 AndAlso
+        If BossPlaced AndAlso bossHealth > 0 AndAlso
        BossBounds.Contains(worldPoint) Then
 
             HandleBossClick()
 
         Else
-
-            pendingAttack = False
-            heroTarget = worldPoint
+             Dim undead = FindUndeadAt(worldPoint)
+             If undead IsNot Nothing AndAlso undead.Health > 0 Then
+                 HandleUndeadClick(undead)
+             Else
+                 pendingAttack = False
+                 pendingUndead = Nothing
+                 heroTarget = worldPoint
+             End If
 
         End If
 
@@ -591,13 +818,18 @@ Public Class Form1
 
         MyBase.OnMouseMove(e)
 
-        If BossBounds.Contains(ScreenToWorld(e.Location)) Then
+        If BossPlaced AndAlso BossBounds.Contains(ScreenToWorld(e.Location)) Then
 
             pointerOnBoss = True
         Else
 
             pointerOnBoss = False
 
+        End If
+
+        pointerOnUndead = FindUndeadAt(ScreenToWorld(e.Location))
+        If pointerOnUndead IsNot Nothing AndAlso pointerOnUndead.Health <= 0 Then
+            pointerOnUndead = Nothing
         End If
 
 
@@ -609,6 +841,31 @@ Public Class Form1
             Invalidate()
             Return
 
+        End If
+
+        If activeUndeadRangeHandle <> NpcRangeHandle.None Then
+            UpdateUndeadRangeHandle(ScreenToWorld(e.Location))
+            Invalidate()
+            Return
+        End If
+
+        If mapEditorActive AndAlso
+       isMovingMapObject AndAlso
+       selectedMapObject IsNot Nothing Then
+
+            Dim current As PointF = ScreenToWorld(e.Location)
+            Dim deltaX As Single = CSng(Math.Round((current.X - moveStart.X) / GridSize) * GridSize)
+            Dim deltaY As Single = CSng(Math.Round((current.Y - moveStart.Y) / GridSize) * GridSize)
+
+            selectedMapObject.Bounds = New RectangleF(
+                moveOriginalBounds.X + deltaX,
+                moveOriginalBounds.Y + deltaY,
+                moveOriginalBounds.Width,
+                moveOriginalBounds.Height)
+
+            SyncSelectedMapObjectPosition()
+            Invalidate()
+            Return
         End If
 
         If mapEditorActive AndAlso
@@ -639,7 +896,8 @@ Public Class Form1
             Math.Max(GridSize, bottom - top))
 
             If selectedMapObject.ObjectType = MapObjectType.Hero OrElse
-           selectedMapObject.ObjectType = MapObjectType.Boss Then
+           selectedMapObject.ObjectType = MapObjectType.Boss OrElse
+           selectedMapObject.ObjectType = MapObjectType.Undead Then
 
                 Dim placementCenter As New PointF(
                 selectedMapObject.Bounds.X + selectedMapObject.Bounds.Width / 2.0F,
@@ -650,10 +908,14 @@ Public Class Form1
                     heroPos = placementCenter
                     heroTarget = heroPos
 
-                Else
+                ElseIf selectedMapObject.ObjectType = MapObjectType.Boss Then
 
                     bossPos = placementCenter
 
+                End If
+
+                If selectedMapObject.ObjectType = MapObjectType.Undead AndAlso selectedUndead IsNot Nothing Then
+                    selectedUndead.Position = placementCenter
                 End If
 
             End If
@@ -670,10 +932,12 @@ Public Class Form1
 
         If mapEditorActive AndAlso e.Button = MouseButtons.Left Then
             isResizingMapObject = False
+            isMovingMapObject = False
         End If
 
         If e.Button = MouseButtons.Left Then
             activeBossRangeHandle = BossRangeHandle.None
+            activeUndeadRangeHandle = NpcRangeHandle.None
         End If
 
     End Sub
@@ -692,11 +956,59 @@ Public Class Form1
 
     End Function
 
+    Private Function TryGetUndeadRangeHandle(worldPoint As PointF,
+                                             ByRef rangeHandle As NpcRangeHandle) As Boolean
+        If selectedUndead Is Nothing OrElse selectedUndead.Health <= 0 Then
+            rangeHandle = NpcRangeHandle.None
+            Return False
+        End If
+
+        Const handleRadius As Single = 12.0F
+        If DistanceSquared(worldPoint, GetNpcHandlePosition(selectedUndead, selectedUndead.Definition.SightRange, 270.0F)) <= handleRadius * handleRadius Then
+            rangeHandle = NpcRangeHandle.Sight
+            Return True
+        End If
+
+        Dim meleeDisplayRange = HeroRadius + selectedUndead.Definition.Radius + selectedUndead.Definition.MeleeReach
+        If DistanceSquared(worldPoint, GetNpcHandlePosition(selectedUndead, meleeDisplayRange, 90.0F)) <= handleRadius * handleRadius Then
+            rangeHandle = NpcRangeHandle.Melee
+            Return True
+        End If
+
+        rangeHandle = NpcRangeHandle.None
+        Return False
+    End Function
+
+    Private Function GetNpcHandlePosition(npc As NpcState, radius As Single, angleDegrees As Single) As PointF
+        Dim radians As Double = angleDegrees * Math.PI / 180.0
+        Return New PointF(npc.Position.X + radius * CSng(Math.Cos(radians)),
+                          npc.Position.Y + radius * CSng(Math.Sin(radians)))
+    End Function
+
+    Private Sub UpdateUndeadRangeHandle(worldPoint As PointF)
+        If selectedUndead Is Nothing Then Return
+        Dim dx = worldPoint.X - selectedUndead.Position.X
+        Dim dy = worldPoint.Y - selectedUndead.Position.Y
+        Dim radius = Math.Max(25.0F, Math.Min(2000.0F, CSng(Math.Sqrt(dx * dx + dy * dy))))
+
+        Select Case activeUndeadRangeHandle
+            Case NpcRangeHandle.Sight
+                selectedUndead.Definition.SightRange = radius
+            Case NpcRangeHandle.Melee
+                selectedUndead.Definition.MeleeReach = Math.Max(5.0F, radius - HeroRadius - selectedUndead.Definition.Radius)
+        End Select
+    End Sub
+
 
 
     Private Function TryGetBossRangeHandle(
     worldPoint As PointF,
     ByRef rangeHandle As BossRangeHandle) As Boolean
+
+        If Not BossPlaced Then
+            rangeHandle = BossRangeHandle.None
+            Return False
+        End If
 
         Const handleRadius As Single = 12.0F
 
@@ -812,6 +1124,7 @@ Public Class Form1
 
             If Not showBossRanges Then
                 activeBossRangeHandle = BossRangeHandle.None
+                activeUndeadRangeHandle = NpcRangeHandle.None
             End If
 
             Invalidate()
@@ -831,6 +1144,9 @@ Public Class Form1
 
             isResizingMapObject = False
             selectedMapObject = Nothing
+            selectedUndead = Nothing
+            isMovingMapObject = False
+            activeUndeadRangeHandle = NpcRangeHandle.None
             Invalidate()
             Return
         End If
@@ -972,6 +1288,14 @@ Public Class Form1
                         "Setting",
                         "BossMeleeReach",
                         bossMeleeReach.ToString(CultureInfo.InvariantCulture)}))
+                    writer.WriteLine(String.Join("|", {
+                        "Setting",
+                        "UndeadSightRange",
+                        UndeadDefinition.SightRange.ToString(CultureInfo.InvariantCulture)}))
+                    writer.WriteLine(String.Join("|", {
+                        "Setting",
+                        "UndeadMeleeReach",
+                        UndeadDefinition.MeleeReach.ToString(CultureInfo.InvariantCulture)}))
 
 
                 End Using
@@ -1008,6 +1332,8 @@ Public Class Form1
             bossPreferredDistance = DefaultBossPreferredDistance
             bossSightRange = DefaultBossSightRange
             bossMeleeReach = DefaultBossMeleeRange
+            UndeadDefinition.SightRange = 150.0F
+            UndeadDefinition.MeleeReach = 8.0F
 
             For Each line As String In File.ReadLines(filePath)
                 If String.IsNullOrWhiteSpace(line) Then Continue For
@@ -1033,6 +1359,11 @@ Public Class Form1
                                     Math.Max(
                                         5.0F,
                                         Math.Min(2000.0F, settingValue))
+
+                            Case "UndeadSightRange"
+                                UndeadDefinition.SightRange = Math.Max(25.0F, Math.Min(2000.0F, settingValue))
+                            Case "UndeadMeleeReach"
+                                UndeadDefinition.MeleeReach = Math.Max(5.0F, Math.Min(2000.0F, settingValue))
 
                         End Select
                     End If
@@ -1090,6 +1421,7 @@ Public Class Form1
             EnsureSingleHeroPlacement()
             bossActive = False
             bossAttackTimer = 0
+            ResetUndeads()
 
             For Each mapObject In mapObjects
                 If mapObject.ObjectType = MapObjectType.Hero Then
@@ -1112,6 +1444,23 @@ Public Class Form1
                             "Open Map", MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try
 
+    End Sub
+
+    Private Sub ResetUndeads()
+        undeads.Clear()
+
+        For Each mapObject In mapObjects
+            If mapObject.ObjectType <> MapObjectType.Undead Then Continue For
+
+            undeads.Add(New NpcState With {
+                .Definition = UndeadDefinition,
+                .MapObject = mapObject,
+                .Position = New PointF(
+                    mapObject.Bounds.X + mapObject.Bounds.Width / 2.0F,
+                    mapObject.Bounds.Y + mapObject.Bounds.Height / 2.0F),
+                .Health = UndeadDefinition.MaxHealth
+            })
+        Next
     End Sub
 
     Private Sub EnsureSingleHeroPlacement()
@@ -1160,6 +1509,11 @@ Public Class Form1
 
             If objectToRemove IsNot Nothing Then
                 mapObjects.Remove(objectToRemove)
+                If objectToRemove.ObjectType = MapObjectType.Undead Then
+                    Dim removedUndead = FindUndeadForMapObject(objectToRemove)
+                    If removedUndead IsNot Nothing Then undeads.Remove(removedUndead)
+                    If selectedUndead Is removedUndead Then selectedUndead = Nothing
+                End If
             End If
 
             If selectedMapObject Is objectToRemove Then
@@ -1193,6 +1547,14 @@ Public Class Form1
 
             End If
 
+            Dim undeadRangeHandle As NpcRangeHandle
+            If TryGetUndeadRangeHandle(worldPoint, undeadRangeHandle) Then
+                activeUndeadRangeHandle = undeadRangeHandle
+                isResizingMapObject = False
+                Invalidate()
+                Return
+            End If
+
         End If
 
         ' =====================================================
@@ -1200,11 +1562,14 @@ Public Class Form1
         ' =====================================================
 
         Dim toolbarType As MapObjectType
+        Dim selectedSelectionTool As Boolean
 
-        If TryGetToolbarType(e.Location, toolbarType) Then
+        If TryGetToolbarType(e.Location, toolbarType, selectedSelectionTool) Then
 
-            selectedMapType = toolbarType
+            selectionToolActive = selectedSelectionTool
+            If Not selectionToolActive Then selectedMapType = toolbarType
             selectedMapObject = Nothing
+            selectedUndead = Nothing
 
             Invalidate()
             Return
@@ -1216,10 +1581,22 @@ Public Class Form1
         ' =====================================================
 
         Dim snappedPoint As PointF = SnapPoint(worldPoint)
+        Dim existing As MapObject = MapObjectAt(worldPoint)
 
-        Dim existing As MapObject =
-        MapObjectAt(worldPoint)
-
+        If selectionToolActive Then
+            selectedMapObject = existing
+            selectedUndead = If(existing IsNot Nothing AndAlso existing.ObjectType = MapObjectType.Undead,
+                                FindUndeadForMapObject(existing), Nothing)
+            isResizingMapObject = False
+            isMovingMapObject = existing IsNot Nothing
+            If existing IsNot Nothing Then
+                AlignMapObjectToRuntimePosition(existing)
+                moveStart = worldPoint
+                moveOriginalBounds = existing.Bounds
+            End If
+            Invalidate()
+            Return
+        End If
 
         If selectedMapType = MapObjectType.Hero OrElse
             selectedMapType = MapObjectType.Boss Then
@@ -1264,11 +1641,39 @@ Public Class Form1
             resizeOriginalBounds = placementObject.Bounds
             isResizingMapObject = True
 
+        ElseIf selectedMapType = MapObjectType.Undead Then
+            Dim placementObject As New MapObject With {
+                .ObjectType = selectedMapType,
+                .Bounds = New RectangleF(
+                    snappedPoint.X,
+                    snappedPoint.Y,
+                    GridSize,
+                    GridSize)
+            }
+
+            mapObjects.Add(placementObject)
+            selectedMapObject = placementObject
+            selectedUndead = New NpcState With {
+                .Definition = UndeadDefinition,
+                .MapObject = placementObject,
+                .Position = New PointF(snappedPoint.X + GridSize / 2.0F, snappedPoint.Y + GridSize / 2.0F),
+                .Health = UndeadDefinition.MaxHealth}
+            undeads.Add(selectedUndead)
+            resizeStart = snappedPoint
+            resizeOriginalBounds = placementObject.Bounds
+            isResizingMapObject = True
+
         ElseIf existing IsNot Nothing AndAlso
             (selectedMapType = MapObjectType.Floor OrElse
             existing.ObjectType <> MapObjectType.Floor) Then
 
             selectedMapObject = existing
+
+            If existing.ObjectType = MapObjectType.Undead Then
+                selectedUndead = FindUndeadForMapObject(existing)
+            Else
+                selectedUndead = Nothing
+            End If
 
             resizeStart = snappedPoint
             resizeOriginalBounds = existing.Bounds
@@ -1299,26 +1704,46 @@ Public Class Form1
 
     End Sub
 
+    Private Function FindUndeadForMapObject(mapObject As MapObject) As NpcState
+        For Each undead In undeads
+            If undead.MapObject Is mapObject Then Return undead
+        Next
+
+        Dim center As New PointF(
+            mapObject.Bounds.X + mapObject.Bounds.Width / 2.0F,
+            mapObject.Bounds.Y + mapObject.Bounds.Height / 2.0F)
+
+        For Each undead In undeads
+            If DistanceSquared(undead.Position, center) < 1.0F Then Return undead
+        Next
+
+        Return Nothing
+    End Function
+
 
 
     Private Function TryGetToolbarType(
     point As Point,
-    ByRef objectType As MapObjectType) As Boolean
+    ByRef objectType As MapObjectType,
+    ByRef isSelectionTool As Boolean) As Boolean
 
-        Dim count As Integer =
-        [Enum].GetValues(GetType(MapObjectType)).Length
+        Dim selectionButton As Rectangle = GetToolbarButtonBounds(0)
+        If selectionButton.Contains(point) Then
+            isSelectionTool = True
+            objectType = MapObjectType.Wall
+            Return True
+        End If
+
+        Dim count As Integer = [Enum].GetValues(GetType(MapObjectType)).Length
 
         For i As Integer = 0 To count - 1
 
-            Dim button As New Rectangle(
-            18 + i * 104,
-            80,
-            96,
-            32)
+            Dim button As Rectangle = GetToolbarButtonBounds(i + 1)
 
             If button.Contains(point) Then
 
                 objectType = CType(i, MapObjectType)
+                isSelectionTool = False
 
                 Return True
 
@@ -1330,9 +1755,14 @@ Public Class Form1
 
     End Function
 
+    Private Function GetToolbarButtonBounds(index As Integer) As Rectangle
+        Return New Rectangle(18 + index * 135, 80, 125, 32)
+    End Function
+
 
 
     Private Sub HandleBossClick()
+        pendingUndead = Nothing
 
         Dim dx As Single =
         bossPos.X - heroPos.X
@@ -1359,6 +1789,11 @@ Public Class Form1
     Private Sub UpdateCombat()
 
         If Not pendingAttack Then Return
+
+        If pendingUndead IsNot Nothing Then
+            UpdateUndeadCombat()
+            Return
+        End If
 
         If bossHealth <= 0 Then
 
@@ -1397,6 +1832,320 @@ Public Class Form1
 
     End Sub
 
+    Private Function FindUndeadAt(worldPoint As PointF) As NpcState
+        For i As Integer = undeads.Count - 1 To 0 Step -1
+            Dim undead = undeads(i)
+            If DistanceSquared(undead.Position, worldPoint) <= undead.Definition.Radius * undead.Definition.Radius Then Return undead
+        Next
+        Return Nothing
+    End Function
+
+    Private Sub HandleUndeadClick(undead As NpcState)
+        pendingUndead = undead
+        pendingAttack = True
+        UpdateUndeadCombat()
+    End Sub
+
+    Private Sub UpdateUndeadCombat()
+        If pendingUndead Is Nothing OrElse pendingUndead.Health <= 0 Then
+            pendingUndead = Nothing
+            pendingAttack = False
+            Return
+        End If
+
+        Dim dx As Single = pendingUndead.Position.X - heroPos.X
+        Dim dy As Single = pendingUndead.Position.Y - heroPos.Y
+        Dim distance As Single = CSng(Math.Sqrt(dx * dx + dy * dy))
+        Dim reach As Single = HeroRadius + pendingUndead.Definition.Radius + HeroAttackRange
+
+        If distance > reach Then
+            If distance > 0 Then
+                heroTarget = New PointF(
+                    pendingUndead.Position.X - dx / distance * reach,
+                    pendingUndead.Position.Y - dy / distance * reach)
+            End If
+            Return
+        End If
+
+        AttackUndead(pendingUndead)
+        pendingUndead = Nothing
+        heroTarget = heroPos
+        pendingAttack = False
+    End Sub
+
+    Private Sub UpdateUndeadAI(dt As Double)
+        If heroHealth <= 0 Then Return
+
+        For Each undead In undeads
+            If undead.Health <= 0 Then Continue For
+
+            Dim dx As Single = heroPos.X - undead.Position.X
+            Dim dy As Single = heroPos.Y - undead.Position.Y
+            Dim distance As Single = CSng(Math.Sqrt(dx * dx + dy * dy))
+
+            If Not undead.Active Then
+                If distance > undead.Definition.SightRange Then Continue For
+                undead.Active = True
+            End If
+
+            If distance > undead.Definition.MeleeReach + HeroRadius + undead.Definition.Radius AndAlso distance > 0 Then
+                MoveUndead(undead,
+                           dx / distance * undead.Definition.MoveSpeed * CSng(dt),
+                           dy / distance * undead.Definition.MoveSpeed * CSng(dt))
+            End If
+
+            If undead.AttackTimer > 0 Then undead.AttackTimer -= dt
+            If distance <= undead.Definition.MeleeReach + HeroRadius + undead.Definition.Radius AndAlso undead.AttackTimer <= 0 Then
+                undead.AttackTimer = undead.Definition.MeleeCooldown
+                AttackHeroFromUndead(undead)
+            End If
+
+            If undead.FlashTimer > 0 Then undead.FlashTimer -= dt
+            If undead.HealthBarTimer > 0 Then undead.HealthBarTimer -= dt
+        Next
+
+        ResolveUndeadNpcCollisions()
+    End Sub
+
+    Private Sub MoveUndead(undead As NpcState, moveX As Single, moveY As Single)
+        Dim distance As Single = CSng(Math.Sqrt(moveX * moveX + moveY * moveY))
+        Dim steps As Integer = Math.Max(1, CInt(Math.Ceiling(distance / 4.0F)))
+        Dim stepX As Single = moveX / steps
+        Dim stepY As Single = moveY / steps
+
+        For i As Integer = 1 To steps
+            undead.Position = New PointF(undead.Position.X + stepX, undead.Position.Y)
+            ResolveUndeadMapObjectCollisions(undead)
+
+            undead.Position = New PointF(undead.Position.X, undead.Position.Y + stepY)
+            ResolveUndeadMapObjectCollisions(undead)
+        Next
+    End Sub
+
+    Private Sub ResolveUndeadNpcCollisions()
+        For firstIndex As Integer = 0 To undeads.Count - 1
+            Dim first = undeads(firstIndex)
+            If first.Health <= 0 Then Continue For
+
+            For secondIndex As Integer = firstIndex + 1 To undeads.Count - 1
+                Dim second = undeads(secondIndex)
+                If second.Health <= 0 Then Continue For
+
+                ResolveUndeadPairCollision(first, second)
+            Next
+
+            If BossPlaced AndAlso bossHealth > 0 Then
+                Dim dx As Single = first.Position.X - bossPos.X
+                Dim dy As Single = first.Position.Y - bossPos.Y
+                Dim distance As Single = CSng(Math.Sqrt(dx * dx + dy * dy))
+                Dim minimumDistance As Single = first.Definition.Radius + BossRadius
+
+                If distance < minimumDistance Then
+                    If distance <= 0 Then
+                        Dim bossSafePosition As New PointF(bossPos.X + minimumDistance, bossPos.Y)
+                        If CanUndeadOccupyPosition(first, bossSafePosition) Then
+                            first.Position = bossSafePosition
+                        End If
+                    Else
+                        Dim pushOut As Single = minimumDistance - distance
+                        Dim bossSafePosition As New PointF(
+                            first.Position.X + dx / distance * pushOut,
+                            first.Position.Y + dy / distance * pushOut)
+                        If CanUndeadOccupyPosition(first, bossSafePosition) Then
+                            first.Position = bossSafePosition
+                        End If
+                    End If
+                End If
+            End If
+        Next
+    End Sub
+
+    Private Sub ResolveUndeadPairCollision(first As NpcState, second As NpcState)
+        Dim dx As Single = first.Position.X - second.Position.X
+        Dim dy As Single = first.Position.Y - second.Position.Y
+        Dim distance As Single = CSng(Math.Sqrt(dx * dx + dy * dy))
+        Dim minimumDistance As Single = first.Definition.Radius + second.Definition.Radius
+
+        If distance >= minimumDistance Then Return
+
+        If distance <= 0 Then
+            Dim firstSeparatedPosition As New PointF(first.Position.X - minimumDistance / 2.0F, first.Position.Y)
+            Dim secondSeparatedPosition As New PointF(second.Position.X + minimumDistance / 2.0F, second.Position.Y)
+            If CanUndeadOccupyPosition(first, firstSeparatedPosition) Then first.Position = firstSeparatedPosition
+            If CanUndeadOccupyPosition(second, secondSeparatedPosition) Then second.Position = secondSeparatedPosition
+            Return
+        End If
+
+        Dim pushOut As Single = (minimumDistance - distance) / 2.0F
+        Dim nx As Single = dx / distance
+        Dim ny As Single = dy / distance
+
+        Dim firstSafePosition As New PointF(
+            first.Position.X + nx * pushOut,
+            first.Position.Y + ny * pushOut)
+        Dim secondSafePosition As New PointF(
+            second.Position.X - nx * pushOut,
+            second.Position.Y - ny * pushOut)
+        If CanUndeadOccupyPosition(first, firstSafePosition) Then first.Position = firstSafePosition
+        If CanUndeadOccupyPosition(second, secondSafePosition) Then second.Position = secondSafePosition
+    End Sub
+
+    Private Function CanUndeadOccupyPosition(undead As NpcState, position As PointF) As Boolean
+        For Each mapObject In mapObjects
+            If mapObject.ObjectType = MapObjectType.Floor OrElse
+               mapObject.ObjectType = MapObjectType.Hero OrElse
+               mapObject.ObjectType = MapObjectType.Boss OrElse
+               mapObject.ObjectType = MapObjectType.Undead OrElse
+               mapObject.ObjectType = MapObjectType.Light OrElse
+               mapObject.ObjectType = MapObjectType.HealthPotion Then Continue For
+
+            Dim expanded As New RectangleF(
+                mapObject.Bounds.X - undead.Definition.Radius,
+                mapObject.Bounds.Y - undead.Definition.Radius,
+                mapObject.Bounds.Width + undead.Definition.Radius * 2,
+                mapObject.Bounds.Height + undead.Definition.Radius * 2)
+
+            If expanded.Contains(position) Then Return False
+        Next
+
+        Return True
+    End Function
+
+    Private Sub AttackHeroFromUndead(undead As NpcState)
+        If heroHealth <= 0 Then Return
+        heroHealth = Math.Max(0, heroHealth - undead.Definition.MeleeDamage)
+        heroFlashTimer = 0.15
+        damageTexts.Add(New DamageText With {
+            .X = heroPos.X - 10,
+            .Y = heroPos.Y - 30,
+            .Value = undead.Definition.MeleeDamage,
+            .Lifetime = 1.0})
+
+        Dim dx As Single = heroPos.X - undead.Position.X
+        Dim dy As Single = heroPos.Y - undead.Position.Y
+        Dim distance As Single = CSng(Math.Sqrt(dx * dx + dy * dy))
+        If distance > 0 Then
+            Dim directionX As Single = dx / distance
+            Dim directionY As Single = dy / distance
+
+            If CanApplyUndeadKnockback(directionX, directionY) Then
+                heroKnockbackVelocity = New PointF(directionX * HeroKnockbackSpeed * 0.5F,
+                                                   directionY * HeroKnockbackSpeed * 0.5F)
+            Else
+                heroKnockbackVelocity = PointF.Empty
+            End If
+        End If
+    End Sub
+
+    Private Sub AlignMapObjectToRuntimePosition(mapObject As MapObject)
+        Dim center As PointF
+
+        If mapObject.ObjectType = MapObjectType.Hero Then
+            center = heroPos
+        ElseIf mapObject.ObjectType = MapObjectType.Boss Then
+            center = bossPos
+        ElseIf mapObject.ObjectType = MapObjectType.Undead Then
+            Dim undead = FindUndeadForMapObject(mapObject)
+            If undead Is Nothing Then Return
+            center = undead.Position
+        Else
+            Return
+        End If
+
+        mapObject.Bounds = New RectangleF(
+            center.X - mapObject.Bounds.Width / 2.0F,
+            center.Y - mapObject.Bounds.Height / 2.0F,
+            mapObject.Bounds.Width,
+            mapObject.Bounds.Height)
+    End Sub
+
+    Private Function CanApplyUndeadKnockback(directionX As Single, directionY As Single) As Boolean
+        Dim knockbackDistance As Single = HeroKnockbackSpeed * 0.5F / HeroKnockbackFriction
+        Dim steps As Integer = Math.Max(1, CInt(Math.Ceiling(knockbackDistance / 4.0F)))
+
+        For i As Integer = 1 To steps
+            Dim testPosition As New PointF(
+                heroPos.X + directionX * knockbackDistance * i / steps,
+                heroPos.Y + directionY * knockbackDistance * i / steps)
+
+            For Each mapObject In mapObjects
+                If mapObject.ObjectType = MapObjectType.Floor OrElse
+                   mapObject.ObjectType = MapObjectType.Hero OrElse
+                   mapObject.ObjectType = MapObjectType.Boss OrElse
+                   mapObject.ObjectType = MapObjectType.Undead OrElse
+                   mapObject.ObjectType = MapObjectType.Light OrElse
+                   mapObject.ObjectType = MapObjectType.HealthPotion Then Continue For
+
+                Dim expanded As New RectangleF(
+                    mapObject.Bounds.X - HeroRadius,
+                    mapObject.Bounds.Y - HeroRadius,
+                    mapObject.Bounds.Width + HeroRadius * 2,
+                    mapObject.Bounds.Height + HeroRadius * 2)
+
+                If expanded.Contains(testPosition) Then Return False
+            Next
+        Next
+
+        Return True
+    End Function
+
+    Private Sub ResolveUndeadMapObjectCollisions(undead As NpcState)
+        For Each mapObject In mapObjects
+            If mapObject.ObjectType = MapObjectType.Floor OrElse
+               mapObject.ObjectType = MapObjectType.Hero OrElse
+               mapObject.ObjectType = MapObjectType.Boss OrElse
+               mapObject.ObjectType = MapObjectType.Undead OrElse
+               mapObject.ObjectType = MapObjectType.Light OrElse
+               mapObject.ObjectType = MapObjectType.HealthPotion Then Continue For
+
+            Dim expanded As New RectangleF(
+                mapObject.Bounds.X - undead.Definition.Radius,
+                mapObject.Bounds.Y - undead.Definition.Radius,
+                mapObject.Bounds.Width + undead.Definition.Radius * 2,
+                mapObject.Bounds.Height + undead.Definition.Radius * 2)
+            If Not expanded.Contains(undead.Position) Then Continue For
+
+            Dim pushLeft As Single = undead.Position.X - expanded.Left
+            Dim pushRight As Single = expanded.Right - undead.Position.X
+            Dim pushTop As Single = undead.Position.Y - expanded.Top
+            Dim pushBottom As Single = expanded.Bottom - undead.Position.Y
+            Dim smallestPush As Single = Math.Min(Math.Min(pushLeft, pushRight), Math.Min(pushTop, pushBottom))
+            If smallestPush = pushLeft Then
+                undead.Position = New PointF(expanded.Left, undead.Position.Y)
+            ElseIf smallestPush = pushRight Then
+                undead.Position = New PointF(expanded.Right, undead.Position.Y)
+            ElseIf smallestPush = pushTop Then
+                undead.Position = New PointF(undead.Position.X, expanded.Top)
+            Else
+                undead.Position = New PointF(undead.Position.X, expanded.Bottom)
+            End If
+        Next
+    End Sub
+
+    Private Sub AttackUndead(undead As NpcState)
+        If attackCooldown > 0 Then Return
+        attackCooldown = AttackCooldownDuration
+        heroAttackAnim = 0.15
+
+        Dim dx As Single = undead.Position.X - heroPos.X
+        Dim dy As Single = undead.Position.Y - heroPos.Y
+        Dim distance As Single = CSng(Math.Sqrt(dx * dx + dy * dy))
+        If distance > 0 Then
+            heroPos.X += dx / distance * 5
+            heroPos.Y += dy / distance * 5
+        End If
+
+        Dim damage As Integer = rand.Next(8, 16)
+        undead.Health = Math.Max(0, undead.Health - damage)
+        undead.FlashTimer = 0.15
+        undead.HealthBarTimer = 2.0
+        damageTexts.Add(New DamageText With {
+            .X = undead.Position.X,
+            .Y = undead.Position.Y - undead.Definition.Radius - 10,
+            .Value = damage,
+            .Lifetime = 1.0})
+    End Sub
+
     Private Sub UpdateHeroMovement(dt As Double)
 
         Dim dx As Single =
@@ -1413,25 +2162,50 @@ Public Class Form1
 
         If distance > 0 Then
 
-            If moveDistance >= distance Then
+            Dim actualMoveDistance As Single = Math.Min(moveDistance, distance)
+            Dim moveX As Single = dx / distance * actualMoveDistance
+            Dim moveY As Single = dy / distance * actualMoveDistance
+            Dim steps As Integer = Math.Max(1, CInt(Math.Ceiling(actualMoveDistance / 4.0F)))
+            Dim stepX As Single = moveX / steps
+            Dim stepY As Single = moveY / steps
 
-                heroPos = heroTarget
-
-            Else
-
-                heroPos.X += dx / distance * moveDistance
-                heroPos.Y += dy / distance * moveDistance
-
-            End If
+            For i As Integer = 1 To steps
+                heroPos.X += stepX
+                heroPos.Y += stepY
+                ResolveMapObjectCollisions()
+            Next
 
         End If
 
         MoveHeroKnockback(dt)
 
         ResolveBossCollision()
+        ResolveUndeadCollisions()
 
         ResolveMapObjectCollisions()   ' <-- PUT THIS BACK
 
+    End Sub
+
+    Private Sub ResolveUndeadCollisions()
+        For Each undead In undeads
+            If undead.Health <= 0 Then Continue For
+
+            Dim dx As Single = heroPos.X - undead.Position.X
+            Dim dy As Single = heroPos.Y - undead.Position.Y
+            Dim distance As Single = CSng(Math.Sqrt(dx * dx + dy * dy))
+            Dim minimumDistance As Single = HeroRadius + undead.Definition.Radius
+
+            If distance <= 0 Then
+                Dim safePosition As New PointF(heroPos.X, heroPos.Y + minimumDistance)
+                If CanHeroOccupyPosition(safePosition) Then heroPos = safePosition
+            ElseIf distance < minimumDistance Then
+                Dim pushOut As Single = minimumDistance - distance
+                Dim safePosition As New PointF(
+                    heroPos.X + dx / distance * pushOut,
+                    heroPos.Y + dy / distance * pushOut)
+                If CanHeroOccupyPosition(safePosition) Then heroPos = safePosition
+            End If
+        Next
     End Sub
 
 
@@ -1629,6 +2403,7 @@ Public Class Form1
             If mapObject.ObjectType = MapObjectType.Floor OrElse
            mapObject.ObjectType = MapObjectType.Hero OrElse
            mapObject.ObjectType = MapObjectType.Boss OrElse
+           mapObject.ObjectType = MapObjectType.Undead OrElse
            mapObject.ObjectType = MapObjectType.Light OrElse
            mapObject.ObjectType = MapObjectType.HealthPotion Then
 
@@ -1667,6 +2442,7 @@ Public Class Form1
             If mapObject.ObjectType = MapObjectType.Floor OrElse
            mapObject.ObjectType = MapObjectType.Hero OrElse
            mapObject.ObjectType = MapObjectType.Boss OrElse
+           mapObject.ObjectType = MapObjectType.Undead OrElse
            mapObject.ObjectType = MapObjectType.Light OrElse
            mapObject.ObjectType = MapObjectType.HealthPotion Then
 
@@ -1699,6 +2475,8 @@ Public Class Form1
 
     Private Sub ResolveBossCollision()
 
+        If Not BossPlaced Then Return
+
         Dim dx As Single =
         heroPos.X - bossPos.X
 
@@ -1713,7 +2491,8 @@ Public Class Form1
 
         If distance <= 0 Then
 
-            heroPos.Y += minimumDistance
+            Dim safePosition As New PointF(heroPos.X, heroPos.Y + minimumDistance)
+            If CanHeroOccupyPosition(safePosition) Then heroPos = safePosition
 
             Return
 
@@ -1727,17 +2506,49 @@ Public Class Form1
             Dim nx As Single = dx / distance
             Dim ny As Single = dy / distance
 
-            heroPos.X += nx * pushOut
-            heroPos.Y += ny * pushOut
+            Dim safePosition As New PointF(
+                heroPos.X + nx * pushOut,
+                heroPos.Y + ny * pushOut)
+            If CanHeroOccupyPosition(safePosition) Then heroPos = safePosition
 
         End If
 
     End Sub
 
+    Private Function CanHeroOccupyPosition(position As PointF) As Boolean
+        For Each mapObject In mapObjects
+            If mapObject.ObjectType = MapObjectType.Floor OrElse
+               mapObject.ObjectType = MapObjectType.Hero OrElse
+               mapObject.ObjectType = MapObjectType.Boss OrElse
+               mapObject.ObjectType = MapObjectType.Undead OrElse
+               mapObject.ObjectType = MapObjectType.Light OrElse
+               mapObject.ObjectType = MapObjectType.HealthPotion Then Continue For
+
+            If mapObject.ObjectType = MapObjectType.Column Then
+                Dim centerX As Single = mapObject.Bounds.X + mapObject.Bounds.Width / 2.0F
+                Dim centerY As Single = mapObject.Bounds.Y + mapObject.Bounds.Height / 2.0F
+                Dim radiusX As Single = mapObject.Bounds.Width / 2.0F + HeroRadius
+                Dim radiusY As Single = mapObject.Bounds.Height / 2.0F + HeroRadius
+                Dim normalizedX As Single = (position.X - centerX) / radiusX
+                Dim normalizedY As Single = (position.Y - centerY) / radiusY
+                If normalizedX * normalizedX + normalizedY * normalizedY <= 1.0F Then Return False
+            Else
+                Dim expanded As New RectangleF(
+                    mapObject.Bounds.X - HeroRadius,
+                    mapObject.Bounds.Y - HeroRadius,
+                    mapObject.Bounds.Width + HeroRadius * 2,
+                    mapObject.Bounds.Height + HeroRadius * 2)
+                If expanded.Contains(position) Then Return False
+            End If
+        Next
+
+        Return True
+    End Function
+
 
     Private Sub UpdateBossAI(dt As Double)
 
-        If bossHealth <= 0 OrElse heroHealth <= 0 Then Return
+        If Not BossPlaced OrElse bossHealth <= 0 OrElse heroHealth <= 0 Then Return
 
         Dim dx As Single = heroPos.X - bossPos.X
         Dim dy As Single = heroPos.Y - bossPos.Y
@@ -1852,6 +2663,7 @@ Public Class Form1
             If mapObject.ObjectType = MapObjectType.Floor OrElse
                mapObject.ObjectType = MapObjectType.Hero OrElse
                mapObject.ObjectType = MapObjectType.Boss OrElse
+               mapObject.ObjectType = MapObjectType.Undead OrElse
                mapObject.ObjectType = MapObjectType.Light OrElse
                mapObject.ObjectType = MapObjectType.HealthPotion Then
 
@@ -2123,11 +2935,13 @@ Public Class Form1
 
             DrawMapObjects(g)
 
+            DrawUndeads(g)
             DrawBoss(g)
 
             DrawHero(g)
 
             DrawBossRange(g)
+            DrawUndeadRanges(g)
 
             g.ResetTransform()
 
@@ -2141,11 +2955,14 @@ Public Class Form1
 
         DrawCombatIndicator(g)
 
+        DrawUndeads(g)
         DrawBoss(g)
 
         DrawBossRange(g)
+        DrawUndeadRanges(g)
 
         DrawBossHealthBar(g)
+        DrawUndeadHealthBars(g)
 
         DrawHeroLight(g)
 
@@ -2199,6 +3016,7 @@ Public Class Form1
             If mapObject.ObjectType = MapObjectType.Floor OrElse
                mapObject.ObjectType = MapObjectType.Hero OrElse
                mapObject.ObjectType = MapObjectType.Boss OrElse
+               mapObject.ObjectType = MapObjectType.Undead OrElse
                mapObject.ObjectType = MapObjectType.Light OrElse
                mapObject.ObjectType = MapObjectType.HealthPotion Then
 
@@ -2321,7 +3139,8 @@ Public Class Form1
                 Case MapObjectType.Wall,
                  MapObjectType.Door,
                  MapObjectType.Column,
-                 MapObjectType.HealthPotion
+                 MapObjectType.HealthPotion,
+                 MapObjectType.Light
 
                     DrawMapObject(g, mapObject)
 
@@ -2442,6 +3261,7 @@ Public Class Form1
                 If mapObject.ObjectType = MapObjectType.Column OrElse
                mapObject.ObjectType = MapObjectType.Hero OrElse
                mapObject.ObjectType = MapObjectType.Boss OrElse
+               mapObject.ObjectType = MapObjectType.Undead OrElse
                mapObject.ObjectType = MapObjectType.Light OrElse
                mapObject.ObjectType = MapObjectType.HealthPotion Then
 
@@ -2615,7 +3435,7 @@ Public Class Form1
 
 
         Dim toolbarWidth As Integer =
-            buttonCount * 135 + 16
+            (buttonCount + 1) * 135 + 16
 
 
 
@@ -2639,6 +3459,18 @@ Public Class Form1
 
         End Using
 
+        Dim selectionButton As Rectangle = GetToolbarButtonBounds(0)
+        Dim selectionColor As Color = If(selectionToolActive, Color.DarkGreen, Color.DimGray)
+        Using selectionBrush As New SolidBrush(selectionColor)
+            g.FillRectangle(selectionBrush, selectionButton)
+        End Using
+        g.DrawRectangle(Pens.White, selectionButton)
+        Using selectionFormat As New StringFormat With {
+            .Alignment = StringAlignment.Center,
+            .LineAlignment = StringAlignment.Center}
+            g.DrawString("Select", editorButtonFont, Brushes.White, selectionButton, selectionFormat)
+        End Using
+
         For i As Integer = 0 To [Enum].GetValues(GetType(MapObjectType)).Length - 1
 
             'Dim button As New Rectangle(
@@ -2649,7 +3481,7 @@ Public Class Form1
 
 
             Dim button As New Rectangle(
-                18 + i * 135,
+                18 + (i + 1) * 135,
                 80,
                 125,
                 32)
@@ -2657,7 +3489,7 @@ Public Class Form1
 
 
             Dim buttonColor As Color =
-                If(selectedMapType = CType(i, MapObjectType),
+                 If(Not selectionToolActive AndAlso selectedMapType = CType(i, MapObjectType),
                    Color.DarkGreen,
                    Color.DimGray)
 
@@ -2723,6 +3555,17 @@ Public Class Form1
 
         End Using
 
+        If selectedMapObject IsNot Nothing AndAlso
+           selectedMapObject.ObjectType = MapObjectType.Hero Then
+            Using selectionPen As New Pen(Color.Lime, 3)
+                g.DrawEllipse(selectionPen,
+                              heroPos.X - HeroRadius - 4,
+                              heroPos.Y - HeroRadius - 4,
+                              HeroRadius * 2 + 8,
+                              HeroRadius * 2 + 8)
+            End Using
+        End If
+
         'g.DrawEllipse(
         '    Pens.White,
         '    rect.X,
@@ -2735,6 +3578,8 @@ Public Class Form1
 
     Private Sub DrawBoss(
         g As Graphics)
+
+        If Not BossPlaced Then Return
 
         Dim brushColor As Color
 
@@ -2811,6 +3656,17 @@ Public Class Form1
 
         End If
 
+        If selectedMapObject IsNot Nothing AndAlso
+           selectedMapObject.ObjectType = MapObjectType.Boss Then
+            Using selectionPen As New Pen(Color.Lime, 3)
+                g.DrawEllipse(selectionPen,
+                              BossBounds.X - 4,
+                              BossBounds.Y - 4,
+                              BossBounds.Width + 8,
+                              BossBounds.Height + 8)
+            End Using
+        End If
+
 
         Using f As New Font(
             "Segoe UI",
@@ -2836,7 +3692,7 @@ Public Class Form1
     Private Sub DrawBossHealthBar(
         g As Graphics)
 
-        If bossHealthBarTimer <= 0 Then Return
+        If Not BossPlaced OrElse bossHealthBarTimer <= 0 Then Return
 
         Const width As Integer = 160
         Const height As Integer = 14
@@ -3163,10 +4019,11 @@ Public Class Form1
             Color.Yellow,
             2)
 
-            g.DrawLine(
-                pen,
-                heroPos,
-                bossPos)
+            If pendingUndead IsNot Nothing Then
+                g.DrawLine(pen, heroPos, pendingUndead.Position)
+            ElseIf BossPlaced Then
+                g.DrawLine(pen, heroPos, bossPos)
+            End If
 
         End Using
 
@@ -3193,8 +4050,9 @@ Public Class Form1
 
 
 
-        'If Not mapEditorActive Then Return
-        If Not showBossRanges Then Return
+        If Not BossPlaced OrElse Not showBossRanges Then Return
+        If selectedMapObject Is Nothing OrElse
+           selectedMapObject.ObjectType <> MapObjectType.Boss Then Return
 
 
         ' Sight Range
@@ -3436,9 +4294,37 @@ Public Enum MapObjectType
     Column
     Hero
     Boss
+    Undead
     Light
     HealthPotion
 End Enum
+
+Public Class NpcDefinition
+    Public Property MapType As MapObjectType
+    Public Property DisplayName As String
+    Public Property MaxHealth As Integer
+    Public Property Radius As Single
+    Public Property MoveSpeed As Single
+    Public Property SightRange As Single
+    Public Property PreferredDistance As Single
+    Public Property MeleeReach As Single
+    Public Property MeleeDamage As Integer
+    Public Property MeleeCooldown As Double
+    Public Property Color As Color
+    Public Property FlashColor As Color
+    Public Property HealthBarColor As Color
+End Class
+
+Public Class NpcState
+    Public Property Definition As NpcDefinition
+    Public Property MapObject As MapObject
+    Public Property Position As PointF
+    Public Property Health As Integer
+    Public Property Active As Boolean
+    Public Property AttackTimer As Double
+    Public Property FlashTimer As Double
+    Public Property HealthBarTimer As Double
+End Class
 
 
 Public Class MapObject
