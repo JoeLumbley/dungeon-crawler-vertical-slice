@@ -3025,58 +3025,6 @@ Public Class Form1
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    'Private Sub UpdateUndeadAI(dt As Double)
-    '    If heroHealth <= 0 Then Return
-
-    '    For Each undead In undeads
-    '        If undead.Health <= 0 Then Continue For
-
-    '        Dim dx As Single = heroPos.X - undead.Position.X
-    '        Dim dy As Single = heroPos.Y - undead.Position.Y
-    '        Dim distance As Single = CSng(Math.Sqrt(dx * dx + dy * dy))
-
-    '        If Not undead.Active Then
-    '            If distance > undead.SightRange Then Continue For
-    '            undead.Active = True
-    '        End If
-
-    '        If distance > undead.Definition.MeleeReach + HeroRadius + undead.Definition.Radius AndAlso distance > 0 Then
-    '            MoveUndead(undead,
-    '                       dx / distance * undead.Definition.MoveSpeed * CSng(dt),
-    '                       dy / distance * undead.Definition.MoveSpeed * CSng(dt))
-    '        End If
-
-    '        If undead.AttackTimer > 0 Then undead.AttackTimer -= dt
-    '        If distance <= undead.Definition.MeleeReach + HeroRadius + undead.Definition.Radius AndAlso undead.AttackTimer <= 0 Then
-    '            undead.AttackTimer = undead.Definition.MeleeCooldown
-    '            AttackHeroFromUndead(undead)
-    '        End If
-
-    '        If undead.FlashTimer > 0 Then undead.FlashTimer -= dt
-    '        If undead.HealthBarTimer > 0 Then undead.HealthBarTimer -= dt
-    '    Next
-
-    '    ResolveUndeadNpcCollisions()
-    'End Sub
-
-
-
-
     Private Sub UpdateUndeadAI(dt As Double)
 
         If heroHealth <= 0 Then Return
