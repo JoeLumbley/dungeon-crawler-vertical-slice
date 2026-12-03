@@ -104,6 +104,10 @@ Public Class Form1
         .HealthBarColor = Color.OliveDrab
     }
 
+    Const UndeadLeashDistance As Single = 5000.0F
+
+
+
 
     Private showBossRanges As Boolean = False
 
@@ -3090,7 +3094,7 @@ Public Class Form1
             Dim distance As Single =
             CSng(Math.Sqrt(dx * dx + dy * dy))
 
-            Const UndeadLeashDistance As Single = 600.0F
+            'Const UndeadLeashDistance As Single = 5000.0F
 
             If undead.Active AndAlso
            distance > UndeadLeashDistance Then
