@@ -3,7 +3,7 @@
 
 Top-Down Boss Battle Game
 
-A 2D action RPG prototype. Fight a powerful boss using melee combat while avoiding fireballs, managing health, and collecting potions. 
+A 2D action RPG prototype. Fight a powerful boss using melee combat while avoiding fireballs, surviving an onslaught of undead hordes, managing health and collecting potions. 
 
 
 
