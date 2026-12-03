@@ -95,29 +95,29 @@ Namespace My.Resources
         End Property
         
         '''<summary>
-        '''  Looks up a localized string similar to Column|1160|-40|40|40
-        '''Column|560|-40|40|40
-        '''Column|560|560|40|40
+        '''  Looks up a localized string similar to Floor|-40|-3040|640|3080
+        '''Floor|-640|-640|1840|1240
+        '''Light|240|-2920|40|40
+        '''Light|480|-560|40|40
+        '''Light|40|-560|40|40
+        '''Light|1000|-480|40|40
+        '''Light|-480|-480|40|40
         '''Wall|1160|0|40|560
         '''Wall|600|560|560|40
-        '''Column|-640|-40|40|40
-        '''Column|-640|560|40|40
-        '''Column|-40|560|40|40
-        '''Column|-40|-40|40|40
-        '''Column|-40|-640|40|40
-        '''Column|560|-640|40|40
-        '''Column|1160|-640|40|40
-        '''Column|-40|-2440|40|40
-        '''Column|-40|-1840|40|40
-        '''Column|-40|-1240|40|40
-        '''Column|560|-1240|40|40
-        '''Column|560|-1840|40|40
-        '''Column|560|-2440|40|40
-        '''Column|560|-3040|40|40
-        '''Column|1160|560|40|40
         '''Wall|0|-3040|560|40
         '''Wall|560|-3000|40|560
-        '''Wall|-40| [rest of string was truncated]&quot;;.
+        '''Wall|-40|-3000|40|560
+        '''Wall|-40|-2400|40|560
+        '''Wall|560|-2400|40|560
+        '''Wall|560|-1800|40|560
+        '''Wall|-40|-1800|40|560
+        '''Wall|-40|-1200|40|560
+        '''Wall|560|-1200|40|560
+        '''Wall|600|-640|560|40
+        '''Wall|1160|-600|40|560
+        '''Wall|-600|-640|560|40
+        '''Wall|-640|-600|40|560
+        '''Wall|-640| [rest of string was truncated]&quot;;.
         '''</summary>
         Friend Shared ReadOnly Property map() As String
             Get

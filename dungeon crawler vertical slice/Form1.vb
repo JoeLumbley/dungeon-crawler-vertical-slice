@@ -345,38 +345,136 @@ Public Class Form1
         Next
     End Sub
 
+
+
+
+
+
+
+
+
+
+
+
+
+    'Private Sub DrawUndeadRanges(g As Graphics)
+    '    If Not showBossRanges OrElse selectedUndead Is Nothing Then Return
+
+    '    For Each undead In undeads
+    '        If undead IsNot selectedUndead Then Continue For
+    '        Using sightBrush As New SolidBrush(Color.FromArgb(12, Color.OliveDrab)),
+    '              sightPen As New Pen(Color.OliveDrab, 2),
+    '              meleePen As New Pen(Color.YellowGreen, 2)
+    '            g.FillEllipse(sightBrush,
+    '                undead.Position.X - undead.SightRange,
+    '                undead.Position.Y - undead.SightRange,
+    '                undead.SightRange * 2,
+    '                undead.SightRange * 2)
+    '            g.DrawEllipse(sightPen,
+    '                undead.Position.X - undead.SightRange,
+    '                undead.Position.Y - undead.SightRange,
+    '                undead.SightRange * 2,
+    '                undead.SightRange * 2)
+    '            Dim meleeRange = HeroRadius + undead.Definition.Radius + undead.Definition.MeleeReach
+    '            g.DrawEllipse(meleePen,
+    '                undead.Position.X - meleeRange,
+    '                undead.Position.Y - meleeRange,
+    '                meleeRange * 2,
+    '                meleeRange * 2)
+
+    '            If mapEditorActive AndAlso undead Is selectedUndead Then
+    '                DrawNpcRangeHandle(g, selectedUndead, undead.SightRange, 270.0F, sightPen.Color)
+    '                DrawNpcRangeHandle(g, selectedUndead, meleeRange, 90.0F, meleePen.Color)
+    '            End If
+    '        End Using
+    '    Next
+    'End Sub
+
     Private Sub DrawUndeadRanges(g As Graphics)
+
         If Not showBossRanges OrElse selectedUndead Is Nothing Then Return
 
         For Each undead In undeads
-            If undead IsNot selectedUndead Then Continue For
-            Using sightBrush As New SolidBrush(Color.FromArgb(12, Color.OliveDrab)),
-                  sightPen As New Pen(Color.OliveDrab, 2),
-                  meleePen As New Pen(Color.YellowGreen, 2)
-                g.FillEllipse(sightBrush,
-                    undead.Position.X - undead.Definition.SightRange,
-                    undead.Position.Y - undead.Definition.SightRange,
-                    undead.Definition.SightRange * 2,
-                    undead.Definition.SightRange * 2)
-                g.DrawEllipse(sightPen,
-                    undead.Position.X - undead.Definition.SightRange,
-                    undead.Position.Y - undead.Definition.SightRange,
-                    undead.Definition.SightRange * 2,
-                    undead.Definition.SightRange * 2)
-                Dim meleeRange = HeroRadius + undead.Definition.Radius + undead.Definition.MeleeReach
-                g.DrawEllipse(meleePen,
-                    undead.Position.X - meleeRange,
-                    undead.Position.Y - meleeRange,
-                    meleeRange * 2,
-                    meleeRange * 2)
 
-                If mapEditorActive AndAlso undead Is selectedUndead Then
-                    DrawNpcRangeHandle(g, selectedUndead, undead.Definition.SightRange, 270.0F, sightPen.Color)
-                    DrawNpcRangeHandle(g, selectedUndead, meleeRange, 90.0F, meleePen.Color)
+            If undead IsNot selectedUndead Then Continue For
+
+            Using sightBrush As New SolidBrush(Color.FromArgb(12, Color.OliveDrab)),
+              sightPen As New Pen(Color.OliveDrab, 2),
+              meleePen As New Pen(Color.YellowGreen, 2)
+
+                g.FillEllipse(
+                sightBrush,
+                undead.Position.X - undead.SightRange,
+                undead.Position.Y - undead.SightRange,
+                undead.SightRange * 2,
+                undead.SightRange * 2)
+
+                g.DrawEllipse(
+                sightPen,
+                undead.Position.X - undead.SightRange,
+                undead.Position.Y - undead.SightRange,
+                undead.SightRange * 2,
+                undead.SightRange * 2)
+
+                Dim meleeRange As Single =
+                HeroRadius +
+                undead.Definition.Radius +
+                undead.MeleeReach
+
+                g.DrawEllipse(
+                meleePen,
+                undead.Position.X - meleeRange,
+                undead.Position.Y - meleeRange,
+                meleeRange * 2,
+                meleeRange * 2)
+
+                If mapEditorActive Then
+
+                    DrawNpcRangeHandle(
+                    g,
+                    selectedUndead,
+                    undead.SightRange,
+                    270.0F,
+                    sightPen.Color)
+
+                    DrawNpcRangeHandle(
+                    g,
+                    selectedUndead,
+                    meleeRange,
+                    90.0F,
+                    meleePen.Color)
+
                 End If
+
             End Using
+
         Next
+
     End Sub
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     Private Sub DrawNpcRangeHandle(g As Graphics, npc As NpcState, radius As Single,
                                    angle As Single, color As Color)
@@ -515,7 +613,7 @@ Public Class Form1
         heroHealth = heroMaxHealth
         bossHealth = bossMaxHealth
 
-        ResetUndeads()
+        'ResetUndeads()
 
         heroPotionCount = 0
 
@@ -956,28 +1054,108 @@ Public Class Form1
 
     End Function
 
-    Private Function TryGetUndeadRangeHandle(worldPoint As PointF,
-                                             ByRef rangeHandle As NpcRangeHandle) As Boolean
-        If selectedUndead Is Nothing OrElse selectedUndead.Health <= 0 Then
+
+
+
+
+
+    'Private Function TryGetUndeadRangeHandle(worldPoint As PointF,
+    '                                         ByRef rangeHandle As NpcRangeHandle) As Boolean
+    '    If selectedUndead Is Nothing OrElse selectedUndead.Health <= 0 Then
+    '        rangeHandle = NpcRangeHandle.None
+    '        Return False
+    '    End If
+
+    '    Const handleRadius As Single = 12.0F
+    '    If DistanceSquared(worldPoint, GetNpcHandlePosition(selectedUndead, selectedUndead.Definition.SightRange, 270.0F)) <= handleRadius * handleRadius Then
+    '        rangeHandle = NpcRangeHandle.Sight
+    '        Return True
+    '    End If
+
+    '    Dim meleeDisplayRange = HeroRadius + selectedUndead.Definition.Radius + selectedUndead.Definition.MeleeReach
+    '    If DistanceSquared(worldPoint, GetNpcHandlePosition(selectedUndead, meleeDisplayRange, 90.0F)) <= handleRadius * handleRadius Then
+    '        rangeHandle = NpcRangeHandle.Melee
+    '        Return True
+    '    End If
+
+    '    rangeHandle = NpcRangeHandle.None
+    '    Return False
+    'End Function
+
+
+    Private Function TryGetUndeadRangeHandle(
+    worldPoint As PointF,
+    ByRef rangeHandle As NpcRangeHandle) As Boolean
+
+        If selectedUndead Is Nothing OrElse
+       selectedUndead.Health <= 0 Then
+
             rangeHandle = NpcRangeHandle.None
             Return False
+
         End If
 
         Const handleRadius As Single = 12.0F
-        If DistanceSquared(worldPoint, GetNpcHandlePosition(selectedUndead, selectedUndead.Definition.SightRange, 270.0F)) <= handleRadius * handleRadius Then
+
+        If DistanceSquared(
+        worldPoint,
+        GetNpcHandlePosition(
+            selectedUndead,
+            selectedUndead.SightRange,
+            270.0F)) <= handleRadius * handleRadius Then
+
             rangeHandle = NpcRangeHandle.Sight
             Return True
+
         End If
 
-        Dim meleeDisplayRange = HeroRadius + selectedUndead.Definition.Radius + selectedUndead.Definition.MeleeReach
-        If DistanceSquared(worldPoint, GetNpcHandlePosition(selectedUndead, meleeDisplayRange, 90.0F)) <= handleRadius * handleRadius Then
+        Dim meleeDisplayRange As Single =
+        HeroRadius +
+        selectedUndead.Definition.Radius +
+        selectedUndead.MeleeReach
+
+        If DistanceSquared(
+        worldPoint,
+        GetNpcHandlePosition(
+            selectedUndead,
+            meleeDisplayRange,
+            90.0F)) <= handleRadius * handleRadius Then
+
             rangeHandle = NpcRangeHandle.Melee
             Return True
+
         End If
 
         rangeHandle = NpcRangeHandle.None
+
         Return False
+
     End Function
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     Private Function GetNpcHandlePosition(npc As NpcState, radius As Single, angleDegrees As Single) As PointF
         Dim radians As Double = angleDegrees * Math.PI / 180.0
@@ -985,19 +1163,143 @@ Public Class Form1
                           npc.Position.Y + radius * CSng(Math.Sin(radians)))
     End Function
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    'Private Sub UpdateUndeadRangeHandle(worldPoint As PointF)
+    '    If selectedUndead Is Nothing Then Return
+    '    Dim dx = worldPoint.X - selectedUndead.Position.X
+    '    Dim dy = worldPoint.Y - selectedUndead.Position.Y
+    '    Dim radius = Math.Max(25.0F, Math.Min(2000.0F, CSng(Math.Sqrt(dx * dx + dy * dy))))
+
+    '    Select Case activeUndeadRangeHandle
+    '        Case NpcRangeHandle.Sight
+    '            selectedUndead.Definition.SightRange = radius
+    '        Case NpcRangeHandle.Melee
+    '            selectedUndead.Definition.MeleeReach = Math.Max(5.0F, radius - HeroRadius - selectedUndead.Definition.Radius)
+    '    End Select
+    'End Sub
+
+
+
+
+    'Private Sub UpdateUndeadRangeHandle(worldPoint As PointF)
+
+    '    If selectedUndead Is Nothing Then Return
+
+    '    Dim dx = worldPoint.X - selectedUndead.Position.X
+    '    Dim dy = worldPoint.Y - selectedUndead.Position.Y
+
+    '    Dim radius =
+    '    Math.Max(
+    '        25.0F,
+    '        Math.Min(
+    '            2000.0F,
+    '            CSng(Math.Sqrt(dx * dx + dy * dy))))
+
+    '    Select Case activeUndeadRangeHandle
+
+    '        Case NpcRangeHandle.Sight
+
+    '            selectedUndead.SightRange = radius
+
+    '        Case NpcRangeHandle.Melee
+
+    '            selectedUndead.MeleeReach =
+    '            Math.Max(
+    '                5.0F,
+    '                radius -
+    '                HeroRadius -
+    '                selectedUndead.Definition.Radius)
+
+    '    End Select
+
+    'End Sub
+
+
+
+
     Private Sub UpdateUndeadRangeHandle(worldPoint As PointF)
+
         If selectedUndead Is Nothing Then Return
+
         Dim dx = worldPoint.X - selectedUndead.Position.X
         Dim dy = worldPoint.Y - selectedUndead.Position.Y
-        Dim radius = Math.Max(25.0F, Math.Min(2000.0F, CSng(Math.Sqrt(dx * dx + dy * dy))))
+
+        Dim radius =
+        Math.Max(
+            25.0F,
+            Math.Min(
+                2000.0F,
+                CSng(Math.Sqrt(dx * dx + dy * dy))))
 
         Select Case activeUndeadRangeHandle
+
             Case NpcRangeHandle.Sight
-                selectedUndead.Definition.SightRange = radius
+
+                selectedUndead.SightRange = radius
+                selectedUndead.MapObject.SightRange = radius
+
             Case NpcRangeHandle.Melee
-                selectedUndead.Definition.MeleeReach = Math.Max(5.0F, radius - HeroRadius - selectedUndead.Definition.Radius)
+
+                Dim meleeValue =
+                Math.Max(
+                    5.0F,
+                    radius -
+                    HeroRadius -
+                    selectedUndead.Definition.Radius)
+
+                selectedUndead.MeleeReach = meleeValue
+                selectedUndead.MapObject.MeleeReach = meleeValue
+
         End Select
+
     End Sub
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1194,8 +1496,44 @@ Public Class Form1
                 editorPan.Y += GridSize
             Case Keys.Delete
                 If selectedMapObject IsNot Nothing Then
+
+
+                    'If selectedMapObject.ObjectType = MapObjectType.Undead Then
+                    '    Dim removedUndead = FindUndeadForMapObject(selectedMapObject)
+                    '    If removedUndead IsNot Nothing Then undeads.Remove(removedUndead)
+                    '    If pointerOnUndead Is removedUndead Then pointerOnUndead = Nothing
+                    'End If
+
+                    If selectedMapObject.ObjectType = MapObjectType.Undead Then
+
+                        Dim removedUndead = FindUndeadForMapObject(selectedMapObject)
+
+                        If removedUndead IsNot Nothing Then
+
+                            undeads.Remove(removedUndead)
+
+                            If pendingUndead Is removedUndead Then
+
+                                pendingUndead = Nothing
+                                pendingAttack = False
+
+                            End If
+
+                        End If
+
+                        If pointerOnUndead Is removedUndead Then
+                            pointerOnUndead = Nothing
+                        End If
+
+                    End If
+
+
+
                     mapObjects.Remove(selectedMapObject)
                     selectedMapObject = Nothing
+                    selectedUndead = Nothing
+                    isMovingMapObject = False
+
                 End If
 
 
@@ -1229,6 +1567,47 @@ Public Class Form1
     End Sub
 
 
+    'Private Sub RestoreMap()
+
+    '    mapObjects.Clear()
+
+    '    For Each source In originalMapObjects
+
+    '        mapObjects.Add(
+    '        New MapObject With {
+    '            .ObjectType = source.ObjectType,
+    '            .Bounds = source.Bounds,
+    '            .LightRadius = source.LightRadius,
+    '            .LightColor = source.LightColor
+    '        })
+
+    '    Next
+
+    'End Sub
+
+
+
+    'Private Sub RestoreMap()
+
+    '    mapObjects.Clear()
+
+    '    For Each source In originalMapObjects
+
+    '        mapObjects.Add(
+    '        New MapObject With {
+    '            .ObjectType = source.ObjectType,
+    '            .Bounds = source.Bounds,
+    '            .LightRadius = source.LightRadius,
+    '            .LightColor = source.LightColor
+    '        })
+
+    '    Next
+
+    '    ResetUndeads()
+
+    'End Sub
+
+
     Private Sub RestoreMap()
 
         mapObjects.Clear()
@@ -1240,72 +1619,240 @@ Public Class Form1
                 .ObjectType = source.ObjectType,
                 .Bounds = source.Bounds,
                 .LightRadius = source.LightRadius,
-                .LightColor = source.LightColor
+                .LightColor = source.LightColor,
+                .SightRange = source.SightRange,
+                .MeleeReach = source.MeleeReach
             })
 
         Next
 
+        ResetUndeads()
+
     End Sub
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    'Private Sub SaveMap()
+
+    '    Using dialog As New SaveFileDialog With {
+    '        .InitialDirectory = Application.StartupPath,
+    '        .Filter = "Map data (*.dat)|*.dat|All files (*.*)|*.*",
+    '        .DefaultExt = "dat",
+    '        .AddExtension = True,
+    '        .FileName = "map.dat"
+    '    }
+    '        If dialog.ShowDialog(Me) <> DialogResult.OK Then Return
+
+    '        Try
+    '            EnsureSingleHeroPlacement()
+
+    '            Using writer As New StreamWriter(dialog.FileName, False)
+
+
+
+
+    '                'For Each mapObject In mapObjects
+    '                '    writer.WriteLine(String.Join("|", {
+    '                '        mapObject.ObjectType.ToString(),
+    '                '        mapObject.Bounds.X.ToString(CultureInfo.InvariantCulture),
+    '                '        mapObject.Bounds.Y.ToString(CultureInfo.InvariantCulture),
+    '                '        mapObject.Bounds.Width.ToString(CultureInfo.InvariantCulture),
+    '                '        mapObject.Bounds.Height.ToString(CultureInfo.InvariantCulture)}))
+    '                'Next
+
+    '                For Each mapObject In mapObjects
+
+    '                    If mapObject.ObjectType = MapObjectType.Undead Then
+
+    '                        writer.WriteLine(String.Join("|", {
+    '                            mapObject.ObjectType.ToString(),
+    '                            mapObject.Bounds.X.ToString(CultureInfo.InvariantCulture),
+    '                            mapObject.Bounds.Y.ToString(CultureInfo.InvariantCulture),
+    '                            mapObject.Bounds.Width.ToString(CultureInfo.InvariantCulture),
+    '                            mapObject.Bounds.Height.ToString(CultureInfo.InvariantCulture),
+    '                            mapObject.SightRange.ToString(CultureInfo.InvariantCulture),
+    '                            mapObject.MeleeReach.ToString(CultureInfo.InvariantCulture)
+    '                        }))
+
+    '                    Else
+
+    '                        writer.WriteLine(String.Join("|", {
+    '                            mapObject.ObjectType.ToString(),
+    '                            mapObject.Bounds.X.ToString(CultureInfo.InvariantCulture),
+    '                            mapObject.Bounds.Y.ToString(CultureInfo.InvariantCulture),
+    '                            mapObject.Bounds.Width.ToString(CultureInfo.InvariantCulture),
+    '                            mapObject.Bounds.Height.ToString(CultureInfo.InvariantCulture)
+    '                        }))
+
+    '                    End If
+
+    '                Next
+
+
+
+
+    '                writer.WriteLine(String.Join("|", {
+    '                    "Setting",
+    '                    "BossFireballRange",
+    '                    bossFireballRange.ToString(CultureInfo.InvariantCulture)}))
+    '                writer.WriteLine(String.Join("|", {
+    '                    "Setting",
+    '                    "BossPreferredDistance",
+    '                    bossPreferredDistance.ToString(CultureInfo.InvariantCulture)}))
+    '                writer.WriteLine(String.Join("|", {
+    '                    "Setting",
+    '                    "BossSightRange",
+    '                    bossSightRange.ToString(CultureInfo.InvariantCulture)}))
+    '                writer.WriteLine(String.Join("|", {
+    '                    "Setting",
+    '                    "BossMeleeReach",
+    '                    bossMeleeReach.ToString(CultureInfo.InvariantCulture)}))
+    '                'writer.WriteLine(String.Join("|", {
+    '                '    "Setting",
+    '                '    "UndeadSightRange",
+    '                '    UndeadDefinition.SightRange.ToString(CultureInfo.InvariantCulture)}))
+    '                'writer.WriteLine(String.Join("|", {
+    '                '    "Setting",
+    '                '    "UndeadMeleeReach",
+    '                '    UndeadDefinition.MeleeReach.ToString(CultureInfo.InvariantCulture)}))
+
+
+    '            End Using
+    '        Catch ex As IOException
+    '            MessageBox.Show(Me, $"Unable to save the map: {ex.Message}",
+    '                            "Save Map", MessageBoxButtons.OK, MessageBoxIcon.Error)
+    '        End Try
+    '    End Using
+
+    'End Sub
 
     Private Sub SaveMap()
 
         Using dialog As New SaveFileDialog With {
-            .InitialDirectory = Application.StartupPath,
-            .Filter = "Map data (*.dat)|*.dat|All files (*.*)|*.*",
-            .DefaultExt = "dat",
-            .AddExtension = True,
-            .FileName = "map.dat"
-        }
+        .InitialDirectory = Application.StartupPath,
+        .Filter = "Map data (*.dat)|*.dat|All files (*.*)|*.*",
+        .DefaultExt = "dat",
+        .AddExtension = True,
+        .FileName = "map.dat"
+    }
+
             If dialog.ShowDialog(Me) <> DialogResult.OK Then Return
 
             Try
+
                 EnsureSingleHeroPlacement()
 
                 Using writer As New StreamWriter(dialog.FileName, False)
+
                     For Each mapObject In mapObjects
-                        writer.WriteLine(String.Join("|", {
+
+                        If mapObject.ObjectType = MapObjectType.Undead Then
+
+                            writer.WriteLine(String.Join("|", {
                             mapObject.ObjectType.ToString(),
                             mapObject.Bounds.X.ToString(CultureInfo.InvariantCulture),
                             mapObject.Bounds.Y.ToString(CultureInfo.InvariantCulture),
                             mapObject.Bounds.Width.ToString(CultureInfo.InvariantCulture),
-                            mapObject.Bounds.Height.ToString(CultureInfo.InvariantCulture)}))
+                            mapObject.Bounds.Height.ToString(CultureInfo.InvariantCulture),
+                            mapObject.SightRange.ToString(CultureInfo.InvariantCulture),
+                            mapObject.MeleeReach.ToString(CultureInfo.InvariantCulture)
+                        }))
+
+                        Else
+
+                            writer.WriteLine(String.Join("|", {
+                            mapObject.ObjectType.ToString(),
+                            mapObject.Bounds.X.ToString(CultureInfo.InvariantCulture),
+                            mapObject.Bounds.Y.ToString(CultureInfo.InvariantCulture),
+                            mapObject.Bounds.Width.ToString(CultureInfo.InvariantCulture),
+                            mapObject.Bounds.Height.ToString(CultureInfo.InvariantCulture)
+                        }))
+
+                        End If
+
                     Next
 
                     writer.WriteLine(String.Join("|", {
-                        "Setting",
-                        "BossFireballRange",
-                        bossFireballRange.ToString(CultureInfo.InvariantCulture)}))
-                    writer.WriteLine(String.Join("|", {
-                        "Setting",
-                        "BossPreferredDistance",
-                        bossPreferredDistance.ToString(CultureInfo.InvariantCulture)}))
-                    writer.WriteLine(String.Join("|", {
-                        "Setting",
-                        "BossSightRange",
-                        bossSightRange.ToString(CultureInfo.InvariantCulture)}))
-                    writer.WriteLine(String.Join("|", {
-                        "Setting",
-                        "BossMeleeReach",
-                        bossMeleeReach.ToString(CultureInfo.InvariantCulture)}))
-                    writer.WriteLine(String.Join("|", {
-                        "Setting",
-                        "UndeadSightRange",
-                        UndeadDefinition.SightRange.ToString(CultureInfo.InvariantCulture)}))
-                    writer.WriteLine(String.Join("|", {
-                        "Setting",
-                        "UndeadMeleeReach",
-                        UndeadDefinition.MeleeReach.ToString(CultureInfo.InvariantCulture)}))
+                    "Setting",
+                    "BossFireballRange",
+                    bossFireballRange.ToString(CultureInfo.InvariantCulture)}))
 
+                    writer.WriteLine(String.Join("|", {
+                    "Setting",
+                    "BossPreferredDistance",
+                    bossPreferredDistance.ToString(CultureInfo.InvariantCulture)}))
+
+                    writer.WriteLine(String.Join("|", {
+                    "Setting",
+                    "BossSightRange",
+                    bossSightRange.ToString(CultureInfo.InvariantCulture)}))
+
+                    writer.WriteLine(String.Join("|", {
+                    "Setting",
+                    "BossMeleeReach",
+                    bossMeleeReach.ToString(CultureInfo.InvariantCulture)}))
 
                 End Using
+
             Catch ex As IOException
-                MessageBox.Show(Me, $"Unable to save the map: {ex.Message}",
-                                "Save Map", MessageBoxButtons.OK, MessageBoxIcon.Error)
+
+                MessageBox.Show(
+                Me,
+                $"Unable to save the map: {ex.Message}",
+                "Save Map",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Error)
+
             End Try
+
         End Using
 
     End Sub
+
+
+
+
+
+
+
+
+
+
+
+
 
     Private Sub OpenMap()
 
@@ -1323,80 +1870,380 @@ Public Class Form1
 
     End Sub
 
+    'Private Sub LoadMapFile(filePath As String)
+
+    '    Dim loadedObjects As New List(Of MapObject)
+
+    '    Try
+    '        bossFireballRange = DefaultBossFireballRange
+    '        bossPreferredDistance = DefaultBossPreferredDistance
+    '        bossSightRange = DefaultBossSightRange
+    '        bossMeleeReach = DefaultBossMeleeRange
+    '        UndeadDefinition.SightRange = 150.0F
+    '        UndeadDefinition.MeleeReach = 8.0F
+
+    '        For Each line As String In File.ReadLines(filePath)
+    '            If String.IsNullOrWhiteSpace(line) Then Continue For
+
+    '            Dim fields() As String = line.Split("|"c)
+
+    '            If fields.Length = 3 AndAlso fields(0) = "Setting" Then
+    '                Dim settingValue As Single
+    '                If Single.TryParse(fields(2), NumberStyles.Float,
+    '                                   CultureInfo.InvariantCulture, settingValue) Then
+    '                    Select Case fields(1)
+    '                        Case "BossFireballRange"
+    '                            bossFireballRange = Math.Max(25.0F, Math.Min(2000.0F, settingValue))
+    '                        Case "BossPreferredDistance"
+    '                            bossPreferredDistance = Math.Max(25.0F, Math.Min(2000.0F, settingValue))
+    '                        Case "BossSightRange"
+    '                            bossSightRange = Math.Max(25.0F, Math.Min(2000.0F, settingValue))
+
+    '                        Case "BossMeleeRange",
+    '                             "BossMeleeReach"
+
+    '                            bossMeleeReach =
+    '                                Math.Max(
+    '                                    5.0F,
+    '                                    Math.Min(2000.0F, settingValue))
+
+    '                        Case "UndeadSightRange"
+    '                            UndeadDefinition.SightRange = Math.Max(25.0F, Math.Min(2000.0F, settingValue))
+    '                        Case "UndeadMeleeReach"
+    '                            UndeadDefinition.MeleeReach = Math.Max(5.0F, Math.Min(2000.0F, settingValue))
+
+    '                    End Select
+    '                End If
+
+    '                Continue For
+    '            End If
+
+
+
+
+
+
+
+
+
+    '            If fields.Length = 7 Then
+
+    '                Dim objectType As MapObjectType
+
+    '                If [Enum].TryParse(fields(0), objectType) AndAlso
+    '   objectType = MapObjectType.Undead Then
+
+    '                    Dim x As Single
+    '                    Dim y As Single
+    '                    Dim width As Single
+    '                    Dim height As Single
+    '                    Dim sightRange As Single
+    '                    Dim meleeReach As Single
+
+    '                    If Single.TryParse(fields(1), NumberStyles.Float, CultureInfo.InvariantCulture, x) AndAlso
+    '       Single.TryParse(fields(2), NumberStyles.Float, CultureInfo.InvariantCulture, y) AndAlso
+    '       Single.TryParse(fields(3), NumberStyles.Float, CultureInfo.InvariantCulture, width) AndAlso
+    '       Single.TryParse(fields(4), NumberStyles.Float, CultureInfo.InvariantCulture, height) AndAlso
+    '       Single.TryParse(fields(5), NumberStyles.Float, CultureInfo.InvariantCulture, sightRange) AndAlso
+    '       Single.TryParse(fields(6), NumberStyles.Float, CultureInfo.InvariantCulture, meleeReach) Then
+
+    '                        loadedObjects.Add(New MapObject With {
+    '            .ObjectType = MapObjectType.Undead,
+    '            .Bounds = New RectangleF(x, y, width, height),
+    '            .SightRange = sightRange,
+    '            .MeleeReach = meleeReach
+    '        })
+
+    '                    End If
+
+    '                    Continue For
+
+    '                End If
+
+    '            End If
+
+
+
+
+
+
+
+
+
+    '            If fields.Length <> 5 Then Continue For
+
+    '            Dim objectType As MapObjectType
+    '            Dim x As Single
+    '            Dim y As Single
+    '            Dim width As Single
+    '            Dim height As Single
+
+    '            If Not [Enum].TryParse(fields(0), objectType) OrElse
+    '               Not Single.TryParse(fields(1), NumberStyles.Float, CultureInfo.InvariantCulture, x) OrElse
+    '               Not Single.TryParse(fields(2), NumberStyles.Float, CultureInfo.InvariantCulture, y) OrElse
+    '               Not Single.TryParse(fields(3), NumberStyles.Float, CultureInfo.InvariantCulture, width) OrElse
+    '               Not Single.TryParse(fields(4), NumberStyles.Float, CultureInfo.InvariantCulture, height) Then
+    '                Continue For
+    '            End If
+
+    '            If width <= 0 OrElse height <= 0 Then Continue For
+
+    '            loadedObjects.Add(New MapObject With {
+    '                .ObjectType = objectType,
+    '                .Bounds = New RectangleF(x, y, width, height)
+    '            })
+    '        Next
+
+    '        'mapObjects.Clear()
+    '        'mapObjects.AddRange(loadedObjects)
+
+    '        mapObjects.Clear()
+    '        mapObjects.AddRange(loadedObjects)
+
+    '        originalMapObjects.Clear()
+
+    '        For Each obj In loadedObjects
+
+    '            originalMapObjects.Add(
+    '                New MapObject With {
+    '                    .ObjectType = obj.ObjectType,
+    '                    .Bounds = obj.Bounds,
+    '                    .LightRadius = obj.LightRadius,
+    '                    .LightColor = obj.LightColor
+    '                })
+
+    '        Next
+
+
+
+
+    '        EnsureSingleHeroPlacement()
+    '        bossActive = False
+    '        bossAttackTimer = 0
+    '        ResetUndeads()
+
+    '        For Each mapObject In mapObjects
+    '            If mapObject.ObjectType = MapObjectType.Hero Then
+    '                heroPos = New PointF(
+    '                    mapObject.Bounds.X + mapObject.Bounds.Width / 2.0F,
+    '                    mapObject.Bounds.Y + mapObject.Bounds.Height / 2.0F)
+    '                heroTarget = heroPos
+    '            ElseIf mapObject.ObjectType = MapObjectType.Boss Then
+    '                bossPos = New PointF(
+    '                    mapObject.Bounds.X + mapObject.Bounds.Width / 2.0F,
+    '                    mapObject.Bounds.Y + mapObject.Bounds.Height / 2.0F)
+    '            End If
+    '        Next
+
+    '        selectedMapObject = Nothing
+    '        isResizingMapObject = False
+    '        Invalidate()
+    '    Catch ex As IOException
+    '        MessageBox.Show(Me, $"Unable to open the map: {ex.Message}",
+    '                        "Open Map", MessageBoxButtons.OK, MessageBoxIcon.Error)
+    '    End Try
+
+    'End Sub
+
+
+
     Private Sub LoadMapFile(filePath As String)
 
         Dim loadedObjects As New List(Of MapObject)
 
         Try
+
             bossFireballRange = DefaultBossFireballRange
             bossPreferredDistance = DefaultBossPreferredDistance
             bossSightRange = DefaultBossSightRange
             bossMeleeReach = DefaultBossMeleeRange
+
             UndeadDefinition.SightRange = 150.0F
             UndeadDefinition.MeleeReach = 8.0F
 
             For Each line As String In File.ReadLines(filePath)
-                If String.IsNullOrWhiteSpace(line) Then Continue For
+
+                If String.IsNullOrWhiteSpace(line) Then
+                    Continue For
+                End If
 
                 Dim fields() As String = line.Split("|"c)
 
-                If fields.Length = 3 AndAlso fields(0) = "Setting" Then
+                ' ==================================================
+                ' Settings
+                ' ==================================================
+
+                If fields.Length = 3 AndAlso
+               fields(0) = "Setting" Then
+
                     Dim settingValue As Single
-                    If Single.TryParse(fields(2), NumberStyles.Float,
-                                       CultureInfo.InvariantCulture, settingValue) Then
+
+                    If Single.TryParse(
+                    fields(2),
+                    NumberStyles.Float,
+                    CultureInfo.InvariantCulture,
+                    settingValue) Then
+
                         Select Case fields(1)
+
                             Case "BossFireballRange"
-                                bossFireballRange = Math.Max(25.0F, Math.Min(2000.0F, settingValue))
+
+                                bossFireballRange =
+                                Math.Max(
+                                    25.0F,
+                                    Math.Min(2000.0F, settingValue))
+
                             Case "BossPreferredDistance"
-                                bossPreferredDistance = Math.Max(25.0F, Math.Min(2000.0F, settingValue))
+
+                                bossPreferredDistance =
+                                Math.Max(
+                                    25.0F,
+                                    Math.Min(2000.0F, settingValue))
+
                             Case "BossSightRange"
-                                bossSightRange = Math.Max(25.0F, Math.Min(2000.0F, settingValue))
+
+                                bossSightRange =
+                                Math.Max(
+                                    25.0F,
+                                    Math.Min(2000.0F, settingValue))
 
                             Case "BossMeleeRange",
-                                 "BossMeleeReach"
+                             "BossMeleeReach"
 
                                 bossMeleeReach =
-                                    Math.Max(
-                                        5.0F,
-                                        Math.Min(2000.0F, settingValue))
+                                Math.Max(
+                                    5.0F,
+                                    Math.Min(2000.0F, settingValue))
 
+                        ' Backward compatibility
                             Case "UndeadSightRange"
-                                UndeadDefinition.SightRange = Math.Max(25.0F, Math.Min(2000.0F, settingValue))
+
+                                UndeadDefinition.SightRange =
+                                Math.Max(
+                                    25.0F,
+                                    Math.Min(2000.0F, settingValue))
+
                             Case "UndeadMeleeReach"
-                                UndeadDefinition.MeleeReach = Math.Max(5.0F, Math.Min(2000.0F, settingValue))
+
+                                UndeadDefinition.MeleeReach =
+                                Math.Max(
+                                    5.0F,
+                                    Math.Min(2000.0F, settingValue))
 
                         End Select
+
                     End If
 
                     Continue For
+
                 End If
 
-                If fields.Length <> 5 Then Continue For
+                ' ==================================================
+                ' New format:
+                ' Undead|x|y|w|h|sight|melee
+                ' ==================================================
 
-                Dim objectType As MapObjectType
-                Dim x As Single
-                Dim y As Single
-                Dim width As Single
-                Dim height As Single
+                If fields.Length = 7 Then
 
-                If Not [Enum].TryParse(fields(0), objectType) OrElse
-                   Not Single.TryParse(fields(1), NumberStyles.Float, CultureInfo.InvariantCulture, x) OrElse
-                   Not Single.TryParse(fields(2), NumberStyles.Float, CultureInfo.InvariantCulture, y) OrElse
-                   Not Single.TryParse(fields(3), NumberStyles.Float, CultureInfo.InvariantCulture, width) OrElse
-                   Not Single.TryParse(fields(4), NumberStyles.Float, CultureInfo.InvariantCulture, height) Then
+                    Dim objectType As MapObjectType
+
+                    If [Enum].TryParse(fields(0), objectType) AndAlso
+                   objectType = MapObjectType.Undead Then
+
+                        Dim x As Single
+                        Dim y As Single
+                        Dim width As Single
+                        Dim height As Single
+                        Dim sightRange As Single
+                        Dim meleeReach As Single
+
+                        If Single.TryParse(fields(1), NumberStyles.Float, CultureInfo.InvariantCulture, x) AndAlso
+                       Single.TryParse(fields(2), NumberStyles.Float, CultureInfo.InvariantCulture, y) AndAlso
+                       Single.TryParse(fields(3), NumberStyles.Float, CultureInfo.InvariantCulture, width) AndAlso
+                       Single.TryParse(fields(4), NumberStyles.Float, CultureInfo.InvariantCulture, height) AndAlso
+                       Single.TryParse(fields(5), NumberStyles.Float, CultureInfo.InvariantCulture, sightRange) AndAlso
+                       Single.TryParse(fields(6), NumberStyles.Float, CultureInfo.InvariantCulture, meleeReach) Then
+
+                            loadedObjects.Add(
+                            New MapObject With {
+                                .ObjectType = MapObjectType.Undead,
+                                .Bounds = New RectangleF(
+                                    x,
+                                    y,
+                                    width,
+                                    height),
+                                .SightRange = sightRange,
+                                .MeleeReach = meleeReach
+                            })
+
+                        End If
+
+                        Continue For
+
+                    End If
+
+                End If
+
+                ' ==================================================
+                ' Original format:
+                ' Type|x|y|w|h
+                ' ==================================================
+
+                If fields.Length <> 5 Then
                     Continue For
                 End If
 
-                If width <= 0 OrElse height <= 0 Then Continue For
+                Dim legacyType As MapObjectType
+                Dim lx As Single
+                Dim ly As Single
+                Dim lw As Single
+                Dim lh As Single
 
-                loadedObjects.Add(New MapObject With {
-                    .ObjectType = objectType,
-                    .Bounds = New RectangleF(x, y, width, height)
+                If Not [Enum].TryParse(
+                fields(0),
+                legacyType) OrElse
+               Not Single.TryParse(
+                   fields(1),
+                   NumberStyles.Float,
+                   CultureInfo.InvariantCulture,
+                   lx) OrElse
+               Not Single.TryParse(
+                   fields(2),
+                   NumberStyles.Float,
+                   CultureInfo.InvariantCulture,
+                   ly) OrElse
+               Not Single.TryParse(
+                   fields(3),
+                   NumberStyles.Float,
+                   CultureInfo.InvariantCulture,
+                   lw) OrElse
+               Not Single.TryParse(
+                   fields(4),
+                   NumberStyles.Float,
+                   CultureInfo.InvariantCulture,
+                   lh) Then
+
+                    Continue For
+
+                End If
+
+                If lw <= 0 OrElse lh <= 0 Then
+                    Continue For
+                End If
+
+                loadedObjects.Add(
+                New MapObject With {
+                    .ObjectType = legacyType,
+                    .Bounds = New RectangleF(
+                        lx,
+                        ly,
+                        lw,
+                        lh),
+                    .SightRange = UndeadDefinition.SightRange,
+                    .MeleeReach = UndeadDefinition.MeleeReach
                 })
-            Next
 
-            'mapObjects.Clear()
-            'mapObjects.AddRange(loadedObjects)
+            Next
 
             mapObjects.Clear()
             mapObjects.AddRange(loadedObjects)
@@ -1406,62 +2253,181 @@ Public Class Form1
             For Each obj In loadedObjects
 
                 originalMapObjects.Add(
-                    New MapObject With {
-                        .ObjectType = obj.ObjectType,
-                        .Bounds = obj.Bounds,
-                        .LightRadius = obj.LightRadius,
-                        .LightColor = obj.LightColor
-                    })
+                New MapObject With {
+                    .ObjectType = obj.ObjectType,
+                    .Bounds = obj.Bounds,
+                    .LightRadius = obj.LightRadius,
+                    .LightColor = obj.LightColor,
+                    .SightRange = obj.SightRange,
+                    .MeleeReach = obj.MeleeReach
+                })
 
             Next
 
-
-
-
             EnsureSingleHeroPlacement()
+
             bossActive = False
             bossAttackTimer = 0
+
             ResetUndeads()
 
             For Each mapObject In mapObjects
+
                 If mapObject.ObjectType = MapObjectType.Hero Then
+
                     heroPos = New PointF(
-                        mapObject.Bounds.X + mapObject.Bounds.Width / 2.0F,
-                        mapObject.Bounds.Y + mapObject.Bounds.Height / 2.0F)
+                    mapObject.Bounds.X + mapObject.Bounds.Width / 2.0F,
+                    mapObject.Bounds.Y + mapObject.Bounds.Height / 2.0F)
+
                     heroTarget = heroPos
+
                 ElseIf mapObject.ObjectType = MapObjectType.Boss Then
+
                     bossPos = New PointF(
-                        mapObject.Bounds.X + mapObject.Bounds.Width / 2.0F,
-                        mapObject.Bounds.Y + mapObject.Bounds.Height / 2.0F)
+                    mapObject.Bounds.X + mapObject.Bounds.Width / 2.0F,
+                    mapObject.Bounds.Y + mapObject.Bounds.Height / 2.0F)
+
                 End If
+
             Next
 
             selectedMapObject = Nothing
+            selectedUndead = Nothing
             isResizingMapObject = False
+            isMovingMapObject = False
+
             Invalidate()
+
         Catch ex As IOException
-            MessageBox.Show(Me, $"Unable to open the map: {ex.Message}",
-                            "Open Map", MessageBoxButtons.OK, MessageBoxIcon.Error)
+
+            MessageBox.Show(
+            Me,
+            $"Unable to open the map: {ex.Message}",
+            "Open Map",
+            MessageBoxButtons.OK,
+            MessageBoxIcon.Error)
+
         End Try
 
     End Sub
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    'Private Sub ResetUndeads()
+    '    undeads.Clear()
+
+    '    For Each mapObject In mapObjects
+    '        If mapObject.ObjectType <> MapObjectType.Undead Then Continue For
+
+    '        undeads.Add(New NpcState With {
+    '            .Definition = UndeadDefinition,
+    '            .MapObject = mapObject,
+    '            .Position = New PointF(
+    '                mapObject.Bounds.X + mapObject.Bounds.Width / 2.0F,
+    '                mapObject.Bounds.Y + mapObject.Bounds.Height / 2.0F),
+    '            .Health = UndeadDefinition.MaxHealth
+    '        })
+    '    Next
+    'End Sub
+
+
+    'Private Sub ResetUndeads()
+
+    '    undeads.Clear()
+
+    '    For Each mapObject In mapObjects
+
+    '        If mapObject.ObjectType <> MapObjectType.Undead Then
+    '            Continue For
+    '        End If
+
+    '        undeads.Add(New NpcState With {
+    '        .Definition = UndeadDefinition,
+    '        .MapObject = mapObject,
+    '        .Position = New PointF(
+    '            mapObject.Bounds.X + mapObject.Bounds.Width / 2.0F,
+    '            mapObject.Bounds.Y + mapObject.Bounds.Height / 2.0F),
+    '        .Health = UndeadDefinition.MaxHealth,
+    '        .SightRange = UndeadDefinition.SightRange,
+    '        .MeleeReach = UndeadDefinition.MeleeReach
+    '    })
+
+    '    Next
+
+    'End Sub
+
     Private Sub ResetUndeads()
+
         undeads.Clear()
 
         For Each mapObject In mapObjects
+
             If mapObject.ObjectType <> MapObjectType.Undead Then Continue For
 
             undeads.Add(New NpcState With {
-                .Definition = UndeadDefinition,
-                .MapObject = mapObject,
-                .Position = New PointF(
-                    mapObject.Bounds.X + mapObject.Bounds.Width / 2.0F,
-                    mapObject.Bounds.Y + mapObject.Bounds.Height / 2.0F),
-                .Health = UndeadDefinition.MaxHealth
-            })
+            .Definition = UndeadDefinition,
+            .MapObject = mapObject,
+            .Position = New PointF(
+                mapObject.Bounds.X + mapObject.Bounds.Width / 2.0F,
+                mapObject.Bounds.Y + mapObject.Bounds.Height / 2.0F),
+            .Health = UndeadDefinition.MaxHealth,
+            .SightRange = mapObject.SightRange,
+            .MeleeReach = mapObject.MeleeReach
+        })
+
         Next
+
     End Sub
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     Private Sub EnsureSingleHeroPlacement()
 
@@ -1509,11 +2475,42 @@ Public Class Form1
 
             If objectToRemove IsNot Nothing Then
                 mapObjects.Remove(objectToRemove)
+
+                'If objectToRemove.ObjectType = MapObjectType.Undead Then
+                '    Dim removedUndead = FindUndeadForMapObject(objectToRemove)
+                '    If removedUndead IsNot Nothing Then undeads.Remove(removedUndead)
+                '    If selectedUndead Is removedUndead Then selectedUndead = Nothing
+                'End If
+
+
                 If objectToRemove.ObjectType = MapObjectType.Undead Then
-                    Dim removedUndead = FindUndeadForMapObject(objectToRemove)
-                    If removedUndead IsNot Nothing Then undeads.Remove(removedUndead)
-                    If selectedUndead Is removedUndead Then selectedUndead = Nothing
+
+                    Dim removedUndead =
+                        FindUndeadForMapObject(objectToRemove)
+
+                    If removedUndead IsNot Nothing Then
+
+                        undeads.Remove(removedUndead)
+
+                        If pendingUndead Is removedUndead Then
+
+                            pendingUndead = Nothing
+                            pendingAttack = False
+
+                        End If
+
+                    End If
+
+                    If selectedUndead Is removedUndead Then
+                        selectedUndead = Nothing
+                    End If
+
                 End If
+
+
+
+
+
             End If
 
             If selectedMapObject Is objectToRemove Then
@@ -1653,11 +2650,48 @@ Public Class Form1
 
             mapObjects.Add(placementObject)
             selectedMapObject = placementObject
+            'selectedUndead = New NpcState With {
+            '    .Definition = UndeadDefinition,
+            '    .MapObject = placementObject,
+            '    .Position = New PointF(snappedPoint.X + GridSize / 2.0F, snappedPoint.Y + GridSize / 2.0F),
+            '    .Health = UndeadDefinition.MaxHealth}
+
+            'selectedUndead = New NpcState With {
+            '    .Definition = UndeadDefinition,
+            '    .MapObject = placementObject,
+            '    .Position = New PointF(
+            '        snappedPoint.X + GridSize / 2.0F,
+            '        snappedPoint.Y + GridSize / 2.0F),
+            '    .Health = UndeadDefinition.MaxHealth,
+            '    .SightRange = UndeadDefinition.SightRange,
+            '    .MeleeReach = UndeadDefinition.MeleeReach
+            '}
+
+            placementObject.SightRange = UndeadDefinition.SightRange
+            placementObject.MeleeReach = UndeadDefinition.MeleeReach
+
             selectedUndead = New NpcState With {
                 .Definition = UndeadDefinition,
                 .MapObject = placementObject,
-                .Position = New PointF(snappedPoint.X + GridSize / 2.0F, snappedPoint.Y + GridSize / 2.0F),
-                .Health = UndeadDefinition.MaxHealth}
+                .Position = New PointF(
+                    snappedPoint.X + GridSize / 2.0F,
+                    snappedPoint.Y + GridSize / 2.0F),
+                .Health = UndeadDefinition.MaxHealth,
+                .SightRange = placementObject.SightRange,
+                .MeleeReach = placementObject.MeleeReach
+            }
+
+
+
+
+
+
+
+
+
+
+
+
             undeads.Add(selectedUndead)
             resizeStart = snappedPoint
             resizeOriginalBounds = placementObject.Bounds
@@ -1832,13 +2866,125 @@ Public Class Form1
 
     End Sub
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+    'Private Function FindUndeadAt(worldPoint As PointF) As NpcState
+    '    For i As Integer = undeads.Count - 1 To 0 Step -1
+    '        Dim undead = undeads(i)
+    '        If DistanceSquared(undead.Position, worldPoint) <= undead.Definition.Radius * undead.Definition.Radius Then Return undead
+    '    Next
+    '    Return Nothing
+    'End Function
+
     Private Function FindUndeadAt(worldPoint As PointF) As NpcState
+
         For i As Integer = undeads.Count - 1 To 0 Step -1
+
             Dim undead = undeads(i)
-            If DistanceSquared(undead.Position, worldPoint) <= undead.Definition.Radius * undead.Definition.Radius Then Return undead
+
+            If undead.Health <= 0 Then
+                Continue For
+            End If
+
+            If DistanceSquared(
+            undead.Position,
+            worldPoint) <=
+            undead.Definition.Radius *
+            undead.Definition.Radius Then
+
+                Return undead
+
+            End If
+
         Next
+
         Return Nothing
+
     End Function
+
+
+
+
+
+    Private Sub ResolveBossUndeadCollisions()
+
+        For Each undead In undeads
+
+            If undead.Health <= 0 Then Continue For
+
+            Dim dx As Single =
+            bossPos.X - undead.Position.X
+
+            Dim dy As Single =
+            bossPos.Y - undead.Position.Y
+
+            Dim distance As Single =
+            CSng(Math.Sqrt(dx * dx + dy * dy))
+
+            Dim minimumDistance As Single =
+            BossRadius +
+            undead.Definition.Radius
+
+            If distance >= minimumDistance Then
+                Continue For
+            End If
+
+            If distance <= 0 Then
+
+                bossPos.X += minimumDistance
+
+            Else
+
+                Dim pushOut As Single =
+                minimumDistance - distance
+
+                bossPos.X += dx / distance * pushOut
+                bossPos.Y += dy / distance * pushOut
+
+            End If
+
+        Next
+
+    End Sub
+
+
+    Private Sub SyncUndeadMapObject(undead As NpcState)
+
+        undead.MapObject.Bounds = New RectangleF(
+        undead.Position.X - undead.MapObject.Bounds.Width / 2.0F,
+        undead.Position.Y - undead.MapObject.Bounds.Height / 2.0F,
+        undead.MapObject.Bounds.Width,
+        undead.MapObject.Bounds.Height)
+
+    End Sub
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     Private Sub HandleUndeadClick(undead As NpcState)
         pendingUndead = undead
@@ -1873,54 +3019,246 @@ Public Class Form1
         pendingAttack = False
     End Sub
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    'Private Sub UpdateUndeadAI(dt As Double)
+    '    If heroHealth <= 0 Then Return
+
+    '    For Each undead In undeads
+    '        If undead.Health <= 0 Then Continue For
+
+    '        Dim dx As Single = heroPos.X - undead.Position.X
+    '        Dim dy As Single = heroPos.Y - undead.Position.Y
+    '        Dim distance As Single = CSng(Math.Sqrt(dx * dx + dy * dy))
+
+    '        If Not undead.Active Then
+    '            If distance > undead.SightRange Then Continue For
+    '            undead.Active = True
+    '        End If
+
+    '        If distance > undead.Definition.MeleeReach + HeroRadius + undead.Definition.Radius AndAlso distance > 0 Then
+    '            MoveUndead(undead,
+    '                       dx / distance * undead.Definition.MoveSpeed * CSng(dt),
+    '                       dy / distance * undead.Definition.MoveSpeed * CSng(dt))
+    '        End If
+
+    '        If undead.AttackTimer > 0 Then undead.AttackTimer -= dt
+    '        If distance <= undead.Definition.MeleeReach + HeroRadius + undead.Definition.Radius AndAlso undead.AttackTimer <= 0 Then
+    '            undead.AttackTimer = undead.Definition.MeleeCooldown
+    '            AttackHeroFromUndead(undead)
+    '        End If
+
+    '        If undead.FlashTimer > 0 Then undead.FlashTimer -= dt
+    '        If undead.HealthBarTimer > 0 Then undead.HealthBarTimer -= dt
+    '    Next
+
+    '    ResolveUndeadNpcCollisions()
+    'End Sub
+
+
+
+
     Private Sub UpdateUndeadAI(dt As Double)
+
         If heroHealth <= 0 Then Return
 
         For Each undead In undeads
+
             If undead.Health <= 0 Then Continue For
 
-            Dim dx As Single = heroPos.X - undead.Position.X
-            Dim dy As Single = heroPos.Y - undead.Position.Y
-            Dim distance As Single = CSng(Math.Sqrt(dx * dx + dy * dy))
+            Dim dx As Single =
+            heroPos.X - undead.Position.X
+
+            Dim dy As Single =
+            heroPos.Y - undead.Position.Y
+
+            Dim distance As Single =
+            CSng(Math.Sqrt(dx * dx + dy * dy))
+
+            Const UndeadLeashDistance As Single = 600.0F
+
+            If undead.Active AndAlso
+           distance > UndeadLeashDistance Then
+
+                undead.Active = False
+                undead.AttackTimer = 0
+
+                Continue For
+
+            End If
 
             If Not undead.Active Then
-                If distance > undead.Definition.SightRange Then Continue For
+
+                If distance > undead.SightRange Then
+                    Continue For
+                End If
+
                 undead.Active = True
+
             End If
 
-            If distance > undead.Definition.MeleeReach + HeroRadius + undead.Definition.Radius AndAlso distance > 0 Then
-                MoveUndead(undead,
-                           dx / distance * undead.Definition.MoveSpeed * CSng(dt),
-                           dy / distance * undead.Definition.MoveSpeed * CSng(dt))
+            If distance >
+           undead.MeleeReach +
+           HeroRadius +
+           undead.Definition.Radius AndAlso
+           distance > 0 Then
+
+                MoveUndead(
+                undead,
+                dx / distance * undead.Definition.MoveSpeed * CSng(dt),
+                dy / distance * undead.Definition.MoveSpeed * CSng(dt))
+
             End If
 
-            If undead.AttackTimer > 0 Then undead.AttackTimer -= dt
-            If distance <= undead.Definition.MeleeReach + HeroRadius + undead.Definition.Radius AndAlso undead.AttackTimer <= 0 Then
-                undead.AttackTimer = undead.Definition.MeleeCooldown
+            If undead.AttackTimer > 0 Then
+                undead.AttackTimer -= dt
+            End If
+
+            If distance <=
+           undead.MeleeReach +
+           HeroRadius +
+           undead.Definition.Radius AndAlso
+           undead.AttackTimer <= 0 Then
+
+                undead.AttackTimer =
+                undead.Definition.MeleeCooldown
+
                 AttackHeroFromUndead(undead)
+
             End If
 
-            If undead.FlashTimer > 0 Then undead.FlashTimer -= dt
-            If undead.HealthBarTimer > 0 Then undead.HealthBarTimer -= dt
+            If undead.FlashTimer > 0 Then
+                undead.FlashTimer -= dt
+            End If
+
+            If undead.HealthBarTimer > 0 Then
+                undead.HealthBarTimer -= dt
+            End If
+
         Next
 
         ResolveUndeadNpcCollisions()
+
     End Sub
 
-    Private Sub MoveUndead(undead As NpcState, moveX As Single, moveY As Single)
-        Dim distance As Single = CSng(Math.Sqrt(moveX * moveX + moveY * moveY))
-        Dim steps As Integer = Math.Max(1, CInt(Math.Ceiling(distance / 4.0F)))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    'Private Sub MoveUndead(undead As NpcState, moveX As Single, moveY As Single)
+    '    Dim distance As Single = CSng(Math.Sqrt(moveX * moveX + moveY * moveY))
+    '    Dim steps As Integer = Math.Max(1, CInt(Math.Ceiling(distance / 4.0F)))
+    '    Dim stepX As Single = moveX / steps
+    '    Dim stepY As Single = moveY / steps
+
+    '    For i As Integer = 1 To steps
+    '        undead.Position = New PointF(undead.Position.X + stepX, undead.Position.Y)
+    '        ResolveUndeadMapObjectCollisions(undead)
+
+    '        undead.Position = New PointF(undead.Position.X, undead.Position.Y + stepY)
+    '        ResolveUndeadMapObjectCollisions(undead)
+    '    Next
+    'End Sub
+
+
+    Private Sub MoveUndead(
+    undead As NpcState,
+    moveX As Single,
+    moveY As Single)
+
+        Dim distance As Single =
+        CSng(Math.Sqrt(moveX * moveX + moveY * moveY))
+
+        Dim steps As Integer =
+        Math.Max(
+            1,
+            CInt(Math.Ceiling(distance / 4.0F)))
+
         Dim stepX As Single = moveX / steps
         Dim stepY As Single = moveY / steps
 
         For i As Integer = 1 To steps
-            undead.Position = New PointF(undead.Position.X + stepX, undead.Position.Y)
+
+            undead.Position =
+            New PointF(
+                undead.Position.X + stepX,
+                undead.Position.Y)
+
             ResolveUndeadMapObjectCollisions(undead)
 
-            undead.Position = New PointF(undead.Position.X, undead.Position.Y + stepY)
+            undead.Position =
+            New PointF(
+                undead.Position.X,
+                undead.Position.Y + stepY)
+
             ResolveUndeadMapObjectCollisions(undead)
+
         Next
+
+        SyncUndeadMapObject(undead)
+
     End Sub
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     Private Sub ResolveUndeadNpcCollisions()
         For firstIndex As Integer = 0 To undeads.Count - 1
@@ -2583,6 +3921,7 @@ Public Class Form1
             bossPos.Y += moveDirectionY * BossMoveSpeed * CSng(dt)
 
             ResolveBossMapObjectCollisions()
+            ResolveBossUndeadCollisions()
         End If
 
         If distance <= bossFireballRange AndAlso distance > 0 Then
@@ -4315,17 +5654,137 @@ Public Class NpcDefinition
     Public Property HealthBarColor As Color
 End Class
 
+
+
+
+
+
+
+
+'Public Class NpcState
+'    Public Property Definition As NpcDefinition
+'    Public Property MapObject As MapObject
+'    Public Property Position As PointF
+'    Public Property Health As Integer
+'    Public Property Active As Boolean
+'    Public Property AttackTimer As Double
+'    Public Property FlashTimer As Double
+'    Public Property HealthBarTimer As Double
+'End Class
+
+'Public Class NpcState
+
+'    Public Property Definition As NpcDefinition
+
+'    Public Property MapObject As MapObject
+
+'    Public Property Position As PointF
+
+'    Public Property Health As Integer
+
+'    Public Property Active As Boolean
+
+'    Public Property AttackTimer As Double
+
+'    Public Property FlashTimer As Double
+
+'    Public Property HealthBarTimer As Double
+
+'    Public Property SightRange As Single
+
+'    Public Property MeleeReach As Single
+
+'End Class
+
+
 Public Class NpcState
+
     Public Property Definition As NpcDefinition
+
     Public Property MapObject As MapObject
+
     Public Property Position As PointF
+
     Public Property Health As Integer
+
     Public Property Active As Boolean
+
     Public Property AttackTimer As Double
+
     Public Property FlashTimer As Double
+
     Public Property HealthBarTimer As Double
+
+    Public Property SightRange As Single
+
+    Public Property MeleeReach As Single
+
 End Class
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+'Public Class MapObject
+
+'    Public Property ObjectType As MapObjectType
+
+'    Public Property Bounds As RectangleF
+
+'    Public Property LightRadius As Single = 200.0F
+
+'    Public Property LightColor As Color = Color.Gold
+
+'End Class
+
+
+
+
+'Public Class MapObject
+
+'    Public Property ObjectType As MapObjectType
+
+'    Public Property Bounds As RectangleF
+
+'    Public Property LightRadius As Single = 200.0F
+
+'    Public Property LightColor As Color = Color.Gold
+
+'    Public Property SightRange As Single = 150.0F
+
+'    Public Property MeleeReach As Single = 8.0F
+
+'End Class
 
 Public Class MapObject
 
@@ -4337,7 +5796,22 @@ Public Class MapObject
 
     Public Property LightColor As Color = Color.Gold
 
+    Public Property SightRange As Single = 150.0F
+
+    Public Property MeleeReach As Single = 8.0F
+
 End Class
+
+
+
+
+
+
+
+
+
+
+
 
 
 Public Class DamageText
