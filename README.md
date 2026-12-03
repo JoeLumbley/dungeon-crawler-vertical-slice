@@ -3,8 +3,7 @@
 
 Top-Down Boss Battle Game
 
-A 2D action RPG prototype. Fight a powerful boss using melee combat while avoiding fireballs, managing health, and collecting potions. The project features configurable boss AI, collision physics with knockback and wall-impact damage, a built-in map editor, custom level persistence, and audio support.
-
+A 2D action RPG prototype. Fight a powerful boss using melee combat while avoiding fireballs, managing health, and collecting potions. 
 
 
 
@@ -12,8 +11,11 @@ A 2D action RPG prototype. Fight a powerful boss using melee combat while avoidi
 
 
 
+The project features configurable boss AI, collision physics with knockback and wall-impact damage, a built-in map editor, custom level persistence, and audio support.
 
 
+
+<img width="1920" height="1080" alt="122" src="https://github.com/user-attachments/assets/f7d61483-85c6-4bce-b578-f4e518936ada" />
 
 
 
@@ -23,10 +25,10 @@ This repository serves as both a playable game and an experimental game-engine p
 
 
 
-<img width="1920" height="1080" alt="122" src="https://github.com/user-attachments/assets/f7d61483-85c6-4bce-b578-f4e518936ada" />
 
 
 
+<img width="1920" height="1080" alt="123" src="https://github.com/user-attachments/assets/486db2aa-dbd2-4d1d-af84-e9d9671411e8" />
 
 
 
@@ -48,7 +50,6 @@ Fullscreen mode and camera tracking
 
 
 
-<img width="1920" height="1080" alt="123" src="https://github.com/user-attachments/assets/486db2aa-dbd2-4d1d-af84-e9d9671411e8" />
 
 
 
