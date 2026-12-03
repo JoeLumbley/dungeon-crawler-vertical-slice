@@ -3,7 +3,7 @@
 
 Top-Down Boss Battle Game
 
-A 2D action RPG prototype built with VB.NET and Windows Forms. Fight a powerful boss using melee combat while avoiding fireballs, managing health, and collecting potions. The project features configurable boss AI, collision physics with knockback and wall-impact damage, a built-in map editor, custom level persistence, and audio support.
+A 2D action RPG prototype. Fight a powerful boss using melee combat while avoiding fireballs, managing health, and collecting potions. The project features configurable boss AI, collision physics with knockback and wall-impact damage, a built-in map editor, custom level persistence, and audio support.
 
 
 
