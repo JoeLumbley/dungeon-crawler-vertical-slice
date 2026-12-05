@@ -2421,54 +2421,6 @@ Public Class Form1
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    'Private Sub MoveUndead(undead As NpcState, moveX As Single, moveY As Single)
-    '    Dim distance As Single = CSng(Math.Sqrt(moveX * moveX + moveY * moveY))
-    '    Dim steps As Integer = Math.Max(1, CInt(Math.Ceiling(distance / 4.0F)))
-    '    Dim stepX As Single = moveX / steps
-    '    Dim stepY As Single = moveY / steps
-
-    '    For i As Integer = 1 To steps
-    '        undead.Position = New PointF(undead.Position.X + stepX, undead.Position.Y)
-    '        ResolveUndeadMapObjectCollisions(undead)
-
-    '        undead.Position = New PointF(undead.Position.X, undead.Position.Y + stepY)
-    '        ResolveUndeadMapObjectCollisions(undead)
-    '    Next
-    'End Sub
-
-
     Private Sub MoveUndead(
     undead As NpcState,
     moveX As Single,
@@ -2506,20 +2458,6 @@ Public Class Form1
         SyncUndeadMapObject(undead)
 
     End Sub
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -4919,47 +4857,6 @@ End Class
 
 
 
-
-
-
-
-
-'Public Class NpcState
-'    Public Property Definition As NpcDefinition
-'    Public Property MapObject As MapObject
-'    Public Property Position As PointF
-'    Public Property Health As Integer
-'    Public Property Active As Boolean
-'    Public Property AttackTimer As Double
-'    Public Property FlashTimer As Double
-'    Public Property HealthBarTimer As Double
-'End Class
-
-'Public Class NpcState
-
-'    Public Property Definition As NpcDefinition
-
-'    Public Property MapObject As MapObject
-
-'    Public Property Position As PointF
-
-'    Public Property Health As Integer
-
-'    Public Property Active As Boolean
-
-'    Public Property AttackTimer As Double
-
-'    Public Property FlashTimer As Double
-
-'    Public Property HealthBarTimer As Double
-
-'    Public Property SightRange As Single
-
-'    Public Property MeleeReach As Single
-
-'End Class
-
-
 Public Class NpcState
 
     Public Property Definition As NpcDefinition
@@ -4987,68 +4884,6 @@ End Class
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-'Public Class MapObject
-
-'    Public Property ObjectType As MapObjectType
-
-'    Public Property Bounds As RectangleF
-
-'    Public Property LightRadius As Single = 200.0F
-
-'    Public Property LightColor As Color = Color.Gold
-
-'End Class
-
-
-
-
-'Public Class MapObject
-
-'    Public Property ObjectType As MapObjectType
-
-'    Public Property Bounds As RectangleF
-
-'    Public Property LightRadius As Single = 200.0F
-
-'    Public Property LightColor As Color = Color.Gold
-
-'    Public Property SightRange As Single = 150.0F
-
-'    Public Property MeleeReach As Single = 8.0F
-
-'End Class
-
 Public Class MapObject
 
     Public Property ObjectType As MapObjectType
@@ -5064,15 +4899,6 @@ Public Class MapObject
     Public Property MeleeReach As Single = 8.0F
 
 End Class
-
-
-
-
-
-
-
-
-
 
 
 
