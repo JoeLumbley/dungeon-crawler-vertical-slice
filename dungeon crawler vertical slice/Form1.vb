@@ -838,14 +838,14 @@ Public Class Form1
             HandleBossClick()
 
         Else
-             Dim undead = FindUndeadAt(worldPoint)
-             If undead IsNot Nothing AndAlso undead.Health > 0 Then
-                 HandleUndeadClick(undead)
-             Else
-                 pendingAttack = False
-                 pendingUndead = Nothing
-                 heroTarget = worldPoint
-             End If
+            Dim undead = FindUndeadAt(worldPoint)
+            If undead IsNot Nothing AndAlso undead.Health > 0 Then
+                HandleUndeadClick(undead)
+            Else
+                pendingAttack = False
+                pendingUndead = Nothing
+                heroTarget = worldPoint
+            End If
 
         End If
 
@@ -4319,7 +4319,6 @@ Public Class Form1
         End Using
 
     End Sub
-
 
 
     Private Sub DrawInstructions(
