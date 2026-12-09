@@ -8,7 +8,7 @@ Public Class AudioController
     Private disposed As Boolean
 
     Private gameplayLoopVolume As Integer = 10
-    Private startLoopVolume As Integer = 30
+    Private startLoopVolume As Integer = 100
     Private pauseLoopVolume As Integer = 10
     Private footstepLoopVolume As Integer = 400
 

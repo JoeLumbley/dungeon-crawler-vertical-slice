@@ -4257,6 +4257,7 @@ Public Class Form1
 
         DrawHeroLight(g)
 
+
         DrawHero(g)
 
         DrawHeroCollisionRing(g)
@@ -5080,7 +5081,7 @@ Public Class Form1
             15)
 
             g.DrawString(
-                "Click To - Move to or Attack   CTRL+H - Hide/Show boss ranges   E - Editor",
+                "Click to - Move, Dodge or Attack   E - Editor",
                 f,
                 Brushes.White,
                 20,
