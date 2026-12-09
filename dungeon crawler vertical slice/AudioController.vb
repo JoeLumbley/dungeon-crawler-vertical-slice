@@ -54,6 +54,13 @@ Public Class AudioController
         Audio.SetVolume("footsteps", 150)
 
 
+        Audio.AddSound("getback", Path.Combine(Application.StartupPath, "getback.mp3"))
+        Audio.SetVolume("getback", 500)
+
+
+
+
+
         '' ---------------------------------------------------------
         '' Overlapping SFX
         '' ---------------------------------------------------------
@@ -183,6 +190,12 @@ Public Class AudioController
         Audio.PlayOverlapping("herohit")
     End Sub
 
+
+
+
+    Public Sub PlayBossMeleeSound()
+        Audio.PlaySound("getback")
+    End Sub
 
     Public Sub PlayPoint()
         Audio.PlaySound("point")

@@ -3171,6 +3171,8 @@ Public Class Form1
             .Lifetime = 1.0
         })
 
+        audio.PlayHeroHitSound()
+        audio.PlayBossMeleeSound()
 
         If distance > 0 Then
 
