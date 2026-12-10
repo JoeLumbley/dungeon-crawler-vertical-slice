@@ -8,7 +8,7 @@ Public Class AudioController
     Private disposed As Boolean
 
     Private gameplayLoopVolume As Integer = 10
-    Private startLoopVolume As Integer = 100
+    Private startLoopVolume As Integer = 75
     Private pauseLoopVolume As Integer = 10
     Private footstepLoopVolume As Integer = 400
 
@@ -40,7 +40,7 @@ Public Class AudioController
 
 
         Audio.AddOverlapping("fireball", Path.Combine(Application.StartupPath, "fireball.mp3"))
-        Audio.SetVolumeOverlapping("fireball", 350)
+        Audio.SetVolumeOverlapping("fireball", 800)
 
         Audio.AddOverlapping("herohit", Path.Combine(Application.StartupPath, "herohit.mp3"))
         Audio.SetVolumeOverlapping("herohit", 1000)
@@ -48,18 +48,18 @@ Public Class AudioController
 
 
         Audio.AddSound("melancholy_descent", Path.Combine(Application.StartupPath, "melancholy_descent.mp3"))
-        Audio.SetVolume("melancholy_descent", 150)
+        Audio.SetVolume("melancholy_descent", 75)
 
         Audio.AddSound("footsteps", Path.Combine(Application.StartupPath, "footsteps.mp3"))
         Audio.SetVolume("footsteps", 150)
 
 
         Audio.AddSound("getback", Path.Combine(Application.StartupPath, "getback.mp3"))
-        Audio.SetVolume("getback", 900)
+        Audio.SetVolume("getback", 800)
 
 
         Audio.AddSound("bossmeleehit", Path.Combine(Application.StartupPath, "bossmeleehit.mp3"))
-        Audio.SetVolume("bossmeleehit", 100)
+        Audio.SetVolume("bossmeleehit", 450)
 
 
 
@@ -158,10 +158,12 @@ Public Class AudioController
     Public Sub FadeOutAndStopActiveLoops(durationMs As Integer)
         ' Fade-out and stop only loops that are actually playing
         If Audio.IsPlaying("startloop") Then
-            Audio.FadeOutAndStop("startloop", durationMs)
+            'Audio.FadeOutAndStop("startloop", durationMs)
+            Audio.StopSound("startloop")
         End If
         If Audio.IsPlaying("footsteps") Then
-            Audio.FadeOutAndStop("footsteps", durationMs)
+            'Audio.FadeOutAndStop("footsteps", durationMs)
+            Audio.StopSound("footsteps")
         End If
         'If Audio.IsPlaying("pause") Then
         '    Audio.FadeOutAndStop("pause", durationMs)
