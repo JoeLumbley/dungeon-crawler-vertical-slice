@@ -22,6 +22,7 @@ Public Class ResourceManager
 
         CreateFileFromResource(Path.Combine(Application.StartupPath, "getback.mp3"), My.Resources.Resource1.bigredone_melee_taunt_getback_reverb_adjusted2)
 
+        CreateFileFromResource(Path.Combine(Application.StartupPath, "bossmeleehit.mp3"), My.Resources.Resource1.bigredone_melee_hit)
 
 
 

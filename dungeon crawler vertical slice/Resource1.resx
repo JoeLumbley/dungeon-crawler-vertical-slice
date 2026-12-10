@@ -118,6 +118,9 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="bigredone_melee_hit" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Sounds\bigredone_melee_hit.mp3;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
   <data name="bigredone_melee_taunt_getback_reverb_adjusted2" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>Sounds\bigredone_melee_taunt_getback_reverb_adjusted2.mp3;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>

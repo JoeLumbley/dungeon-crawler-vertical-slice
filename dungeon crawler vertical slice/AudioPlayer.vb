@@ -259,8 +259,8 @@ Public Class AudioPlayer
 
         Dim info = SoundInfo(soundName)
 
-        SetVolume(soundName, 0)
-        FadeVolume(soundName, 0, info.volume, 80)
+        'SetVolume(soundName, 0)
+        'FadeVolume(soundName, 0, info.volume, 80)
 
         Return Send($"play {soundName}")
     End Function

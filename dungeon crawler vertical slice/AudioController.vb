@@ -43,7 +43,7 @@ Public Class AudioController
         Audio.SetVolumeOverlapping("fireball", 350)
 
         Audio.AddOverlapping("herohit", Path.Combine(Application.StartupPath, "herohit.mp3"))
-        Audio.SetVolumeOverlapping("herohit", 350)
+        Audio.SetVolumeOverlapping("herohit", 1000)
 
 
 
@@ -55,9 +55,11 @@ Public Class AudioController
 
 
         Audio.AddSound("getback", Path.Combine(Application.StartupPath, "getback.mp3"))
-        Audio.SetVolume("getback", 500)
+        Audio.SetVolume("getback", 900)
 
 
+        Audio.AddSound("bossmeleehit", Path.Combine(Application.StartupPath, "bossmeleehit.mp3"))
+        Audio.SetVolume("bossmeleehit", 100)
 
 
 
@@ -193,9 +195,21 @@ Public Class AudioController
 
 
 
-    Public Sub PlayBossMeleeSound()
-        Audio.PlaySound("getback")
+    Public Sub PlayBossMeleeHit()
+
+        Audio.PlaySound("bossmeleehit")
+
+
     End Sub
+
+
+    Public Sub PlayBossMeleeTaunt()
+
+        Audio.PlaySound("getback")
+
+    End Sub
+
+
 
     Public Sub PlayPoint()
         Audio.PlaySound("point")

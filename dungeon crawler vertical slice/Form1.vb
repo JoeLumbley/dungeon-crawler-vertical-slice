@@ -3164,6 +3164,8 @@ Public Class Form1
         heroHealth -= BossMeleeDamage
         heroFlashTimer = 0.15
 
+        audio.PlayHeroHitSound()
+
         damageTexts.Add(New DamageText With {
             .X = heroPos.X - 10,
             .Y = heroPos.Y - 30,
@@ -3171,8 +3173,7 @@ Public Class Form1
             .Lifetime = 1.0
         })
 
-        audio.PlayHeroHitSound()
-        audio.PlayBossMeleeSound()
+        audio.PlayBossMeleeHit()
 
         If distance > 0 Then
 
@@ -3194,6 +3195,9 @@ Public Class Form1
         If heroHealth < 0 Then
             heroHealth = 0
         End If
+
+
+        audio.PlayBossMeleeTaunt()
 
     End Sub
 
