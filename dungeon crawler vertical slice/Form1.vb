@@ -2553,6 +2553,10 @@ Public Class Form1
     Private Sub AttackHeroFromUndead(undead As NpcState)
         If heroHealth <= 0 Then Return
         heroHealth = Math.Max(0, heroHealth - undead.Definition.MeleeDamage)
+
+        audio.PlayHeroHitSound()
+
+
         heroFlashTimer = 0.15
         damageTexts.Add(New DamageText With {
             .X = heroPos.X - 10,
