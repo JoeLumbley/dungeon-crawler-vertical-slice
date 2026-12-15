@@ -4,7 +4,7 @@ A fast-paced 2D Action RPG built with VB.NET and Windows Forms.
 
 Face a powerful boss in a deadly arena while fighting through waves of undead enemies. Dodge incoming fireballs, manage your health, collect potion drops, and survive long enough to claim victory.
 
-<img width="1920" height="1080" alt="121" src="https://github.com/user-attachments/assets/813544a6-1d98-4f0b-b6d1-3fd71feb623d" />
+<img width="1920" height="1080" alt="132" src="https://github.com/user-attachments/assets/bb9b7d97-c0b1-41fb-b92b-cf2b5cba7b5a" />
 
 ## Features
 
