@@ -123,7 +123,6 @@ MIT License
 
 
 
-The project features configurable boss AI, collision physics with knockback and wall-impact damage, a built-in map editor, custom level persistence, and audio support.
 
 
 
@@ -131,80 +130,11 @@ The project features configurable boss AI, collision physics with knockback and 
 
 
 
-This repository serves as both a playable game and an experimental game-engine playground, demonstrating real-time rendering, AI behaviors, physics systems, combat mechanics, and editor tooling implemented entirely in WinForms.
 
 
 
 
 
-
-
-<img width="1920" height="1080" alt="123" src="https://github.com/user-attachments/assets/486db2aa-dbd2-4d1d-af84-e9d9671411e8" />
-
-
-
-Features
-Real-time combat and boss encounters
-Boss AI with customizable combat ranges
-Fireball projectiles and melee attacks
-Knockback physics and wall impact damage
-Health potion pickup and healing system
-Built-in map editor with save/load support
-Dynamic lighting and visual effects
-Audio effects and music support
-Fullscreen mode and camera tracking
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<img width="1920" height="1080" alt="124" src="https://github.com/user-attachments/assets/5d514b73-9955-4716-9ccc-1c5141eb0109" />
-
-
-
-
-
-
-
-
-<img width="1920" height="1080" alt="125" src="https://github.com/user-attachments/assets/1c2fd56e-7ee0-4051-8b6f-3dfaaa591ff9" />
-
-
-
-
-
-
-
-<img width="1920" height="1080" alt="126" src="https://github.com/user-attachments/assets/5d7021e0-8c3d-4473-99cc-882143646626" />
-
-
-
-
-
-
-
-<img width="1920" height="1080" alt="127" src="https://github.com/user-attachments/assets/2d68f42f-441b-4d41-9915-15fe3b1dcf56" />
-
-
-
-
-
-
-
-<img width="1920" height="1080" alt="128" src="https://github.com/user-attachments/assets/8079138c-616d-4e44-9198-3badbded84b6" />
 
 
 
