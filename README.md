@@ -101,37 +101,6 @@ This project is actively being developed as a vertical-slice Action RPG focused 
 
 ## Screenshots
 
-Add gameplay screenshots here.
-
-## Future Ideas
-
-- Additional enemy types
-- Elite undead variants
-- Multiple boss encounters
-- Equipment system
-- Experience and leveling
-- Procedural dungeons
-- Quest system
-- Inventory management
-
-## License
-
-MIT License
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -174,6 +143,37 @@ MIT License
 
 
 <img width="1920" height="1080" alt="131" src="https://github.com/user-attachments/assets/2966e953-e137-43f9-9976-f8f420b5f9a3" />
+
+
+
+
+
+
+
+
+
+## Future Ideas
+
+- Additional enemy types
+- Elite undead variants
+- Multiple boss encounters
+- Equipment system
+- Experience and leveling
+- Procedural dungeons
+- Quest system
+- Inventory management
+
+## License
+
+MIT License
+
+
+
+
+
+
+
+
 
 
 
