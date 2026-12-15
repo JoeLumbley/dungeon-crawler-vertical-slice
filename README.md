@@ -97,6 +97,12 @@ Every fight becomes a balancing act between aggression and survival.
 - Use Potions: Restore health
 - Dodge fireballs and avoid being surrounded
 
+
+
+
+<img width="1920" height="1080" alt="138" src="https://github.com/user-attachments/assets/7b1513f1-d33d-482f-a837-1c4067f9b72b" />
+
+
 ## Technology
 
 Built with:
@@ -107,6 +113,10 @@ Built with:
 - Custom AI Systems
 - Custom Collision Detection
 - Event-Driven Game Architecture
+
+
+<img width="1920" height="1080" alt="139" src="https://github.com/user-attachments/assets/c470c2ed-1008-4ade-973c-50bb23bbd661" />
+
 
 ## Current Status
 
