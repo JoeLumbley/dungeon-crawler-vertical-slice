@@ -14,11 +14,17 @@ Face a powerful boss in a deadly arena while fighting through waves of undead en
 - Attack cooldowns and combat feedback
 - Damage numbers and hit effects
 
+<img width="1920" height="1080" alt="132" src="https://github.com/user-attachments/assets/7c145780-8660-4128-9689-e20d174e0e9e" />
+
+
 ### Boss Battles
 - Powerful arena boss
 - Fireball attacks
 - Large health pool
 - Dangerous close-range encounters
+
+<img width="1920" height="1080" alt="133" src="https://github.com/user-attachments/assets/06917fee-ceca-4ea2-85f9-6d083edf81a8" />
+
 
 ### Undead Hordes
 - Multiple undead enemies active at once
