@@ -44,7 +44,7 @@ Face a powerful boss in a deadly arena while fighting through waves of undead en
 - Resource management during combat
 - Risk-versus-reward gameplay
 
-<img width="1920" height="1080" alt="122" src="https://github.com/user-attachments/assets/f7d61483-85c6-4bce-b578-f4e518936ada" />
+<img width="1920" height="1080" alt="134" src="https://github.com/user-attachments/assets/4e3cbb99-df1d-422f-bf8c-bdbcdae2a7e4" />
 
 ### Map Editor
 - In-game map editing tools
@@ -53,7 +53,6 @@ Face a powerful boss in a deadly arena while fighting through waves of undead en
 - Health potion placement
 - Save and load maps
 
-<img width="1920" height="1080" alt="044" src="https://github.com/user-attachments/assets/548049bc-2bf3-4a9b-a3b7-ce3dfd1d94d0" />
 
 
 ### Visual Effects
