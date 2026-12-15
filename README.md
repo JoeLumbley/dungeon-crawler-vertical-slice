@@ -1,11 +1,119 @@
-# Dungeon Crawler vertical slice
+# 2D Action RPG - Boss Fight & Undead Horde Survival
 
-Battle a monstrous boss while waves of undead close in from every direction. Dodge fireballs, gather potion drops from fallen enemies, and fight for survival in a fast-paced 2D Action RPG built with VB.NET and Windows Forms.
+A fast-paced 2D Action RPG built with VB.NET and Windows Forms.
 
-
-
+Face a powerful boss in a deadly arena while fighting through waves of undead enemies. Dodge incoming fireballs, manage your health, collect potion drops, and survive long enough to claim victory.
 
 <img width="1920" height="1080" alt="121" src="https://github.com/user-attachments/assets/813544a6-1d98-4f0b-b6d1-3fd71feb623d" />
+
+## Features
+
+### Melee Combat
+- Click-to-move hero controls
+- Close-range melee attacks
+- Attack cooldowns and combat feedback
+- Damage numbers and hit effects
+
+### Boss Battles
+- Powerful arena boss
+- Fireball attacks
+- Large health pool
+- Dangerous close-range encounters
+
+### Undead Hordes
+- Multiple undead enemies active at once
+- Sight-based enemy AI
+- Melee attacks and pursuit behaviors
+- Enemy collision and crowd movement
+
+### Health & Survival
+- Hero health system
+- Knockback effects
+- Environmental hazards
+- Wall impact damage
+
+### Loot System
+- Health potions dropped by defeated undead
+- Limited potion inventory
+- Resource management during combat
+- Risk-versus-reward gameplay
+
+<img width="1920" height="1080" alt="122" src="https://github.com/user-attachments/assets/f7d61483-85c6-4bce-b578-f4e518936ada" />
+
+### Map Editor
+- In-game map editing tools
+- Boss placement
+- Undead placement
+- Health potion placement
+- Save and load maps
+
+<img width="1920" height="1080" alt="044" src="https://github.com/user-attachments/assets/548049bc-2bf3-4a9b-a3b7-ce3dfd1d94d0" />
+
+
+### Visual Effects
+- Damage numbers
+- Hit flashes
+- Dynamic lighting
+- Combat indicators
+- Health bars
+- Corpse rendering
+- Render-layer system for proper loot visibility
+
+## Gameplay
+
+Your goal is simple:
+
+1. Survive the undead hordes.
+2. Avoid the boss's fireballs.
+3. Manage your health carefully.
+4. Collect potion drops from fallen enemies.
+5. Defeat the boss before the arena overwhelms you.
+
+Every fight becomes a balancing act between aggression and survival.
+
+## Controls
+
+- Left Click: Move hero
+- Left Click Enemy: Attack target
+- Use Potions: Restore health
+- Dodge fireballs and avoid being surrounded
+
+## Technology
+
+Built with:
+
+- VB.NET
+- Windows Forms
+- GDI+ Rendering
+- Custom AI Systems
+- Custom Collision Detection
+- Event-Driven Game Architecture
+
+## Current Status
+
+This project is actively being developed as a vertical-slice Action RPG focused on combat, enemy AI, boss mechanics, loot drops, and survival gameplay.
+
+## Screenshots
+
+Add gameplay screenshots here.
+
+## Future Ideas
+
+- Additional enemy types
+- Elite undead variants
+- Multiple boss encounters
+- Equipment system
+- Experience and leveling
+- Procedural dungeons
+- Quest system
+- Inventory management
+
+## License
+
+MIT License
+
+
+
 
 
 
@@ -13,7 +121,6 @@ The project features configurable boss AI, collision physics with knockback and 
 
 
 
-<img width="1920" height="1080" alt="122" src="https://github.com/user-attachments/assets/f7d61483-85c6-4bce-b578-f4e518936ada" />
 
 
 
@@ -200,7 +307,6 @@ Fullscreen mode and camera tracking
 
 
 
-<img width="1920" height="1080" alt="044" src="https://github.com/user-attachments/assets/548049bc-2bf3-4a9b-a3b7-ce3dfd1d94d0" />
 
 
 
