@@ -1,9 +1,7 @@
 # Dungeon Crawler vertical slice
 
+Battle a monstrous boss while waves of undead close in from every direction. Dodge fireballs, gather potion drops from fallen enemies, and fight for survival in a fast-paced 2D Action RPG built with VB.NET and Windows Forms.
 
-Top-Down Boss Battle Game
-
-A 2D action RPG prototype. Fight a powerful boss using melee combat while avoiding fireballs, surviving an onslaught of undead hordes, managing health and collecting potions. 
 
 
 
