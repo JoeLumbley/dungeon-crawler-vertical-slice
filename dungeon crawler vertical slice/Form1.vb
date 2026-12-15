@@ -242,6 +242,45 @@ Public Class Form1
 
 
 
+    Private Const UndeadPotionDropChance As Double = 0.25 '25%
+
+
+    Private Sub SpawnPotionDrop(position As PointF)
+
+        Dim potionSize As Single = 32.0F
+
+        mapObjects.Add(New MapObject With {
+            .ObjectType = MapObjectType.HealthPotion,
+            .Bounds = New RectangleF(
+                position.X - potionSize / 2.0F,
+                position.Y - potionSize / 2.0F,
+                potionSize,
+                potionSize)
+        })
+
+    End Sub
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     Private Sub UpdateFootsteps()
 
         If heroHealth <= 0 Then
@@ -275,61 +314,191 @@ Public Class Form1
 
     End Sub
 
-    Private Sub DrawUndeads(g As Graphics)
-        For drawPass As Integer = 0 To 1
-            For Each undead In undeads
-                Dim drawDefeated As Boolean = drawPass = 0
-                If (undead.Health <= 0) <> drawDefeated Then Continue For
-            Dim color As Color = If(undead.Health <= 0, Color.Gray,
-                                    If(undead.FlashTimer > 0, undead.Definition.FlashColor, undead.Definition.Color))
-            Using brush As New SolidBrush(color), pen As New Pen(Color.Black, 2)
-                g.FillEllipse(brush,
-                    undead.Position.X - undead.Definition.Radius,
-                    undead.Position.Y - undead.Definition.Radius,
-                    undead.Definition.Radius * 2,
-                    undead.Definition.Radius * 2)
-                g.DrawEllipse(pen,
-                    undead.Position.X - undead.Definition.Radius,
-                    undead.Position.Y - undead.Definition.Radius,
-                    undead.Definition.Radius * 2,
-                    undead.Definition.Radius * 2)
-            End Using
+    'Private Sub DrawUndeads(g As Graphics)
+    '    For drawPass As Integer = 0 To 1
+    '        For Each undead In undeads
+    '            Dim drawDefeated As Boolean = drawPass = 0
+    '            If (undead.Health <= 0) <> drawDefeated Then Continue For
+    '            Dim color As Color = If(undead.Health <= 0, Color.Gray,
+    '                                If(undead.FlashTimer > 0, undead.Definition.FlashColor, undead.Definition.Color))
+    '            Using brush As New SolidBrush(color), pen As New Pen(Color.Black, 2)
+    '                g.FillEllipse(brush,
+    '                undead.Position.X - undead.Definition.Radius,
+    '                undead.Position.Y - undead.Definition.Radius,
+    '                undead.Definition.Radius * 2,
+    '                undead.Definition.Radius * 2)
+    '                g.DrawEllipse(pen,
+    '                undead.Position.X - undead.Definition.Radius,
+    '                undead.Position.Y - undead.Definition.Radius,
+    '                undead.Definition.Radius * 2,
+    '                undead.Definition.Radius * 2)
+    '            End Using
 
-            Using f As New Font("Segoe UI", 9, FontStyle.Bold)
-                Dim text = undead.Definition.DisplayName
-                Dim size = g.MeasureString(text, f)
-                g.DrawString(text, f, Brushes.OliveDrab,
-                             undead.Position.X - size.Width / 2.0F,
-                             undead.Position.Y + undead.Definition.Radius + 4)
-            End Using
+    '            Using f As New Font("Segoe UI", 9, FontStyle.Bold)
+    '                Dim text = undead.Definition.DisplayName
+    '                Dim size = g.MeasureString(text, f)
+    '                g.DrawString(text, f, Brushes.OliveDrab,
+    '                         undead.Position.X - size.Width / 2.0F,
+    '                         undead.Position.Y + undead.Definition.Radius + 4)
+    '            End Using
 
-            If pointerOnUndead Is undead AndAlso undead.Health > 0 Then
-                Dim outerAlpha As Integer = CInt(20 + glowPulse * 40)
-                Dim innerAlpha As Integer = CInt(70 + glowPulse * 80)
-                Using outerPen As New Pen(Color.FromArgb(outerAlpha, Color.YellowGreen), 10),
-                      innerPen As New Pen(Color.FromArgb(innerAlpha, Color.LightGreen), 4),
-                      ringPen As New Pen(Color.LightGreen, 2)
-                    Dim radius = undead.Definition.Radius
-                    g.DrawEllipse(outerPen,
-                                  undead.Position.X - radius - 5,
-                                  undead.Position.Y - radius - 5,
-                                  radius * 2 + 10,
-                                  radius * 2 + 10)
-                    g.DrawEllipse(innerPen,
-                                  undead.Position.X - radius - 2,
-                                  undead.Position.Y - radius - 2,
-                                  radius * 2 + 4,
-                                  radius * 2 + 4)
-                    g.DrawEllipse(ringPen,
-                                  undead.Position.X - radius,
-                                  undead.Position.Y - radius,
-                                  radius * 2,
-                                  radius * 2)
-                End Using
-            End If
-            Next
+    '            If pointerOnUndead Is undead AndAlso undead.Health > 0 Then
+    '                Dim outerAlpha As Integer = CInt(20 + glowPulse * 40)
+    '                Dim innerAlpha As Integer = CInt(70 + glowPulse * 80)
+    '                Using outerPen As New Pen(Color.FromArgb(outerAlpha, Color.YellowGreen), 10),
+    '                  innerPen As New Pen(Color.FromArgb(innerAlpha, Color.LightGreen), 4),
+    '                  ringPen As New Pen(Color.LightGreen, 2)
+    '                    Dim radius = undead.Definition.Radius
+    '                    g.DrawEllipse(outerPen,
+    '                              undead.Position.X - radius - 5,
+    '                              undead.Position.Y - radius - 5,
+    '                              radius * 2 + 10,
+    '                              radius * 2 + 10)
+    '                    g.DrawEllipse(innerPen,
+    '                              undead.Position.X - radius - 2,
+    '                              undead.Position.Y - radius - 2,
+    '                              radius * 2 + 4,
+    '                              radius * 2 + 4)
+    '                    g.DrawEllipse(ringPen,
+    '                              undead.Position.X - radius,
+    '                              undead.Position.Y - radius,
+    '                              radius * 2,
+    '                              radius * 2)
+    '                End Using
+    '            End If
+    '        Next
+    '    Next
+    'End Sub
+
+
+    Private Sub DrawDeadUndeads(g As Graphics)
+
+        For Each undead In undeads
+
+            If undead.Health > 0 Then Continue For
+
+            DrawUndead(g, undead)
+
         Next
+
     End Sub
+
+
+
+    Private Sub DrawLivingUndeads(g As Graphics)
+
+        For Each undead In undeads
+
+            If undead.Health <= 0 Then Continue For
+
+            DrawUndead(g, undead)
+
+        Next
+
+    End Sub
+
+
+
+    Private Sub DrawUndead(
+    g As Graphics,
+    undead As NpcState)
+
+        Dim color As Color =
+        If(undead.Health <= 0,
+           Color.Gray,
+           If(undead.FlashTimer > 0,
+              undead.Definition.FlashColor,
+              undead.Definition.Color))
+
+        Using brush As New SolidBrush(color),
+          pen As New Pen(Color.Black, 2)
+
+            g.FillEllipse(
+            brush,
+            undead.Position.X - undead.Definition.Radius,
+            undead.Position.Y - undead.Definition.Radius,
+            undead.Definition.Radius * 2,
+            undead.Definition.Radius * 2)
+
+            g.DrawEllipse(
+            pen,
+            undead.Position.X - undead.Definition.Radius,
+            undead.Position.Y - undead.Definition.Radius,
+            undead.Definition.Radius * 2,
+            undead.Definition.Radius * 2)
+
+        End Using
+
+        Using f As New Font("Segoe UI", 9, FontStyle.Bold)
+
+            Dim text = undead.Definition.DisplayName
+            Dim size = g.MeasureString(text, f)
+
+            g.DrawString(
+            text,
+            f,
+            Brushes.OliveDrab,
+            undead.Position.X - size.Width / 2.0F,
+            undead.Position.Y + undead.Definition.Radius + 4)
+
+        End Using
+
+        If pointerOnUndead Is undead AndAlso undead.Health > 0 Then
+
+            Dim outerAlpha As Integer =
+            CInt(20 + glowPulse * 40)
+
+            Dim innerAlpha As Integer =
+            CInt(70 + glowPulse * 80)
+
+            Using outerPen As New Pen(Color.FromArgb(outerAlpha, Color.YellowGreen), 10),
+              innerPen As New Pen(Color.FromArgb(innerAlpha, Color.LightGreen), 4),
+              ringPen As New Pen(Color.LightGreen, 2)
+
+                Dim radius = undead.Definition.Radius
+
+                g.DrawEllipse(
+                outerPen,
+                undead.Position.X - radius - 5,
+                undead.Position.Y - radius - 5,
+                radius * 2 + 10,
+                radius * 2 + 10)
+
+                g.DrawEllipse(
+                innerPen,
+                undead.Position.X - radius - 2,
+                undead.Position.Y - radius - 2,
+                radius * 2 + 4,
+                radius * 2 + 4)
+
+                g.DrawEllipse(
+                ringPen,
+                undead.Position.X - radius,
+                undead.Position.Y - radius,
+                radius * 2,
+                radius * 2)
+
+            End Using
+
+        End If
+
+    End Sub
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     Private Sub DrawUndeadHealthBars(g As Graphics)
         Const width As Single = 90.0F
@@ -2665,29 +2834,94 @@ Public Class Form1
         Next
     End Sub
 
+    'Private Sub AttackUndead(undead As NpcState)
+    '    If attackCooldown > 0 Then Return
+    '    attackCooldown = AttackCooldownDuration
+    '    heroAttackAnim = 0.15
+
+    '    Dim dx As Single = undead.Position.X - heroPos.X
+    '    Dim dy As Single = undead.Position.Y - heroPos.Y
+    '    Dim distance As Single = CSng(Math.Sqrt(dx * dx + dy * dy))
+    '    If distance > 0 Then
+    '        heroPos.X += dx / distance * 5
+    '        heroPos.Y += dy / distance * 5
+    '    End If
+
+    '    Dim damage As Integer = rand.Next(8, 16)
+    '    undead.Health = Math.Max(0, undead.Health - damage)
+    '    undead.FlashTimer = 0.15
+    '    undead.HealthBarTimer = 2.0
+    '    damageTexts.Add(New DamageText With {
+    '        .X = undead.Position.X,
+    '        .Y = undead.Position.Y - undead.Definition.Radius - 10,
+    '        .Value = damage,
+    '        .Lifetime = 1.0})
+    'End Sub
+
+
+
     Private Sub AttackUndead(undead As NpcState)
+
         If attackCooldown > 0 Then Return
+
         attackCooldown = AttackCooldownDuration
         heroAttackAnim = 0.15
 
         Dim dx As Single = undead.Position.X - heroPos.X
         Dim dy As Single = undead.Position.Y - heroPos.Y
         Dim distance As Single = CSng(Math.Sqrt(dx * dx + dy * dy))
+
         If distance > 0 Then
             heroPos.X += dx / distance * 5
             heroPos.Y += dy / distance * 5
         End If
 
         Dim damage As Integer = rand.Next(8, 16)
+
         undead.Health = Math.Max(0, undead.Health - damage)
         undead.FlashTimer = 0.15
         undead.HealthBarTimer = 2.0
+
         damageTexts.Add(New DamageText With {
             .X = undead.Position.X,
             .Y = undead.Position.Y - undead.Definition.Radius - 10,
             .Value = damage,
-            .Lifetime = 1.0})
+            .Lifetime = 1.0
+        })
+
+        'Undead killed
+        If undead.Health <= 0 Then
+
+            undead.Active = False
+            undead.AttackTimer = 0
+
+            'Potion drop roll
+            If rand.NextDouble() < UndeadPotionDropChance Then
+
+                SpawnPotionDrop(undead.Position)
+
+                damageTexts.Add(New DamageText With {
+                    .X = undead.Position.X,
+                    .Y = undead.Position.Y - 40,
+                    .Value = PotionHealAmount,
+                    .Lifetime = 1.0
+                })
+
+            End If
+
+        End If
+
     End Sub
+
+
+
+
+
+
+
+
+
+
 
     Private Sub UpdateHeroMovement(dt As Double)
 
@@ -3485,7 +3719,13 @@ Public Class Form1
 
             DrawMapObjects(g)
 
-            DrawUndeads(g)
+            DrawDeadUndeads(g)
+            'DrawUndeads(g)
+
+            DrawPotions(g)
+
+            DrawLivingUndeads(g)
+
             DrawBoss(g)
 
             DrawHero(g)
@@ -3503,10 +3743,30 @@ Public Class Form1
 
         DrawMapObjects(g)
 
+        DrawDeadUndeads(g)
+
+        DrawPotions(g)
+
+
         DrawCombatIndicator(g)
 
-        DrawUndeads(g)
+        'DrawUndeads(g)
+
+
+
         DrawBoss(g)
+
+
+
+        DrawLivingUndeads(g)
+
+
+
+
+
+
+
+
 
         DrawBossRange(g)
         DrawUndeadRanges(g)
@@ -3671,12 +3931,44 @@ Public Class Form1
     End Sub
 
 
+    'Private Sub DrawMapObjects(g As Graphics)
+
+    '    For Each mapObject In mapObjects
+
+    '        If mapObject.ObjectType = MapObjectType.Floor Then
+    '            DrawMapObject(g, mapObject)
+    '        End If
+
+    '    Next
+
+    '    DrawMapLights(g)
+
+    '    For Each mapObject In mapObjects
+
+    '        Select Case mapObject.ObjectType
+
+    '            Case MapObjectType.Wall,
+    '             MapObjectType.Door,
+    '             MapObjectType.Column,
+    '             MapObjectType.HealthPotion,
+    '             MapObjectType.Light
+
+    '                DrawMapObject(g, mapObject)
+
+    '        End Select
+
+    '    Next
+
+    'End Sub
+
     Private Sub DrawMapObjects(g As Graphics)
 
         For Each mapObject In mapObjects
 
             If mapObject.ObjectType = MapObjectType.Floor Then
+
                 DrawMapObject(g, mapObject)
+
             End If
 
         Next
@@ -3690,7 +3982,6 @@ Public Class Form1
                 Case MapObjectType.Wall,
                  MapObjectType.Door,
                  MapObjectType.Column,
-                 MapObjectType.HealthPotion,
                  MapObjectType.Light
 
                     DrawMapObject(g, mapObject)
@@ -3700,6 +3991,19 @@ Public Class Form1
         Next
 
     End Sub
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
     Private Sub DrawMapObject(
@@ -3836,6 +4140,42 @@ Public Class Form1
         End If
 
     End Sub
+
+
+
+
+    Private Sub DrawPotions(g As Graphics)
+
+        For Each mapObject In mapObjects
+
+            If mapObject.ObjectType = MapObjectType.HealthPotion Then
+
+                DrawMapObject(g, mapObject)
+
+            End If
+
+        Next
+
+    End Sub
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
     Private Sub DrawMapLights(g As Graphics)
@@ -4339,7 +4679,7 @@ Public Class Form1
             15)
 
             g.DrawString(
-                "Click to - Move, Dodge or Attack   E - Editor",
+                "Click to - Move, Dodge or Attack   F - Fullscreen    E - Editor",
                 f,
                 Brushes.White,
                 20,
