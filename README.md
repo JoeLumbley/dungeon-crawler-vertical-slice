@@ -26,17 +26,21 @@ Face a powerful boss in a deadly arena while fighting through waves of undead en
 <img width="1920" height="1080" alt="133" src="https://github.com/user-attachments/assets/06917fee-ceca-4ea2-85f9-6d083edf81a8" />
 
 
+
 ### Undead Hordes
 - Multiple undead enemies active at once
 - Sight-based enemy AI
 - Melee attacks and pursuit behaviors
 - Enemy collision and crowd movement
 
+
+
 ### Health & Survival
 - Hero health system
 - Knockback effects
 - Environmental hazards
 - Wall impact damage
+
 
 ### Loot System
 - Health potions dropped by defeated undead
@@ -56,6 +60,8 @@ Face a powerful boss in a deadly arena while fighting through waves of undead en
 <img width="1920" height="1080" alt="135" src="https://github.com/user-attachments/assets/7d9cf1bf-220a-4bd9-b2da-8a665372a531" />
 
 
+
+
 ### Visual Effects
 - Damage numbers
 - Hit flashes
@@ -64,6 +70,10 @@ Face a powerful boss in a deadly arena while fighting through waves of undead en
 - Health bars
 - Corpse rendering
 - Render-layer system for proper loot visibility
+
+<img width="1920" height="1080" alt="141" src="https://github.com/user-attachments/assets/dd2e170b-2867-490d-bff7-e4fc193d5d64" />
+
+
 
 ## Gameplay
 
@@ -76,6 +86,9 @@ Your goal is simple:
 5. Defeat the boss before the arena overwhelms you.
 
 Every fight becomes a balancing act between aggression and survival.
+
+<img width="1920" height="1080" alt="140" src="https://github.com/user-attachments/assets/fef8aac5-97d5-45ba-b6d8-f1f5ae4e8576" />
+
 
 ## Controls
 
