@@ -94,7 +94,7 @@ Every fight becomes a balancing act between aggression and survival.
 
 - Left Click: Move hero
 - Left Click Enemy: Attack target
-- Use Potions: Restore health
+- Press Q to Use Potions: Restore health
 - Dodge fireballs and avoid being surrounded
 
 
