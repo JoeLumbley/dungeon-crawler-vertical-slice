@@ -8,9 +8,9 @@ Public Class AudioController
     Private disposed As Boolean
 
     Private gameplayLoopVolume As Integer = 10
-    Private startLoopVolume As Integer = 75
+    Private startLoopVolume As Integer = 42
     Private pauseLoopVolume As Integer = 10
-    Private footstepLoopVolume As Integer = 400
+    Private footstepLoopVolume As Integer = 500
 
 
     ' -------------------------------
@@ -48,14 +48,14 @@ Public Class AudioController
 
 
         Audio.AddSound("melancholy_descent", Path.Combine(Application.StartupPath, "melancholy_descent.mp3"))
-        Audio.SetVolume("melancholy_descent", 75)
+        Audio.SetVolume("melancholy_descent", startLoopVolume)
 
         Audio.AddSound("footsteps", Path.Combine(Application.StartupPath, "footsteps.mp3"))
-        Audio.SetVolume("footsteps", 150)
+        Audio.SetVolume("footsteps", footstepLoopVolume)
 
 
         Audio.AddSound("getback", Path.Combine(Application.StartupPath, "getback.mp3"))
-        Audio.SetVolume("getback", 800)
+        Audio.SetVolume("getback", 1000)
 
 
         Audio.AddSound("bossmeleehit", Path.Combine(Application.StartupPath, "bossmeleehit.mp3"))
