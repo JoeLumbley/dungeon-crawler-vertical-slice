@@ -1,99 +1,132 @@
-# Dungeon Crawler vertical slice
+# 2D Action RPG - Boss Fight & Undead Horde Survival
 
+A fast-paced 2D Action RPG built with VB.NET and Windows Forms.
 
-Top-Down Boss Battle Game
+Face a powerful boss in a deadly arena while fighting through waves of undead enemies. Dodge incoming fireballs, manage your health, collect potion drops, and survive long enough to claim victory.
 
-A 2D action RPG prototype. Fight a powerful boss using melee combat while avoiding fireballs, surviving an onslaught of undead hordes, managing health and collecting potions. 
+<img width="1920" height="1080" alt="137" src="https://github.com/user-attachments/assets/26a2a4a2-a3ce-48e7-bc38-65df8657e8c5" />
 
+## Features
 
+### Melee Combat
+- Click-to-move hero controls
+- Close-range melee attacks
+- Attack cooldowns and combat feedback
+- Damage numbers and hit effects
 
-<img width="1920" height="1080" alt="121" src="https://github.com/user-attachments/assets/813544a6-1d98-4f0b-b6d1-3fd71feb623d" />
+<img width="1920" height="1080" alt="132" src="https://github.com/user-attachments/assets/7c145780-8660-4128-9689-e20d174e0e9e" />
 
 
+### Boss Battles
+- Powerful arena boss
+- Fireball attacks
+- Large health pool
+- Dangerous close-range encounters
 
-The project features configurable boss AI, collision physics with knockback and wall-impact damage, a built-in map editor, custom level persistence, and audio support.
+<img width="1920" height="1080" alt="133" src="https://github.com/user-attachments/assets/06917fee-ceca-4ea2-85f9-6d083edf81a8" />
 
 
 
-<img width="1920" height="1080" alt="122" src="https://github.com/user-attachments/assets/f7d61483-85c6-4bce-b578-f4e518936ada" />
+### Undead Hordes
+- Multiple undead enemies active at once
+- Sight-based enemy AI
+- Melee attacks and pursuit behaviors
+- Enemy collision and crowd movement
 
 
 
+### Health & Survival
+- Hero health system
+- Knockback effects
+- Environmental hazards
+- Wall impact damage
 
-This repository serves as both a playable game and an experimental game-engine playground, demonstrating real-time rendering, AI behaviors, physics systems, combat mechanics, and editor tooling implemented entirely in WinForms.
 
+### Loot System
+- Health potions dropped by defeated undead
+- Limited potion inventory
+- Resource management during combat
+- Risk-versus-reward gameplay
 
+<img width="1920" height="1080" alt="134" src="https://github.com/user-attachments/assets/4e3cbb99-df1d-422f-bf8c-bdbcdae2a7e4" />
 
+### Map Editor
+- In-game map editing tools
+- Boss placement
+- Undead placement
+- Health potion placement
+- Save and load maps
 
+<img width="1920" height="1080" alt="135" src="https://github.com/user-attachments/assets/7d9cf1bf-220a-4bd9-b2da-8a665372a531" />
 
 
 
-<img width="1920" height="1080" alt="123" src="https://github.com/user-attachments/assets/486db2aa-dbd2-4d1d-af84-e9d9671411e8" />
 
+### Visual Effects
+- Damage numbers
+- Hit flashes
+- Dynamic lighting
+- Combat indicators
+- Health bars
+- Corpse rendering
+- Render-layer system for proper loot visibility
 
+<img width="1920" height="1080" alt="141" src="https://github.com/user-attachments/assets/dd2e170b-2867-490d-bff7-e4fc193d5d64" />
 
-Features
-Real-time combat and boss encounters
-Boss AI with customizable combat ranges
-Fireball projectiles and melee attacks
-Knockback physics and wall impact damage
-Health potion pickup and healing system
-Built-in map editor with save/load support
-Dynamic lighting and visual effects
-Audio effects and music support
-Fullscreen mode and camera tracking
 
 
+## Gameplay
 
+Your goal is simple:
 
+1. Survive the undead hordes.
+2. Avoid the boss's fireballs.
+3. Manage your health carefully.
+4. Collect potion drops from fallen enemies.
+5. Defeat the boss before the arena overwhelms you.
 
+Every fight becomes a balancing act between aggression and survival.
 
+<img width="1920" height="1080" alt="140" src="https://github.com/user-attachments/assets/fef8aac5-97d5-45ba-b6d8-f1f5ae4e8576" />
 
 
+## Controls
 
+- Left Click: Move hero
+- Left Click Enemy: Attack target
+- Press Q to Use Potions: Restore health
+- Dodge fireballs and avoid being surrounded
 
 
 
 
+<img width="1920" height="1080" alt="138" src="https://github.com/user-attachments/assets/7b1513f1-d33d-482f-a837-1c4067f9b72b" />
 
 
+## Technology
 
+Built with:
 
+- VB.NET
+- Windows Forms
+- GDI+ Rendering
+- Custom AI Systems
+- Custom Collision Detection
+- Event-Driven Game Architecture
 
-<img width="1920" height="1080" alt="124" src="https://github.com/user-attachments/assets/5d514b73-9955-4716-9ccc-1c5141eb0109" />
 
+<img width="1920" height="1080" alt="139" src="https://github.com/user-attachments/assets/c470c2ed-1008-4ade-973c-50bb23bbd661" />
 
 
+## Current Status
 
+This project is actively being developed as a vertical-slice Action RPG focused on combat, enemy AI, boss mechanics, loot drops, and survival gameplay.
 
+## Screenshots
 
 
 
-<img width="1920" height="1080" alt="125" src="https://github.com/user-attachments/assets/1c2fd56e-7ee0-4051-8b6f-3dfaaa591ff9" />
 
-
-
-
-
-
-
-<img width="1920" height="1080" alt="126" src="https://github.com/user-attachments/assets/5d7021e0-8c3d-4473-99cc-882143646626" />
-
-
-
-
-
-
-
-<img width="1920" height="1080" alt="127" src="https://github.com/user-attachments/assets/2d68f42f-441b-4d41-9915-15fe3b1dcf56" />
-
-
-
-
-
-
-
-<img width="1920" height="1080" alt="128" src="https://github.com/user-attachments/assets/8079138c-616d-4e44-9198-3badbded84b6" />
 
 
 
@@ -142,6 +175,37 @@ Fullscreen mode and camera tracking
 
 
 
+## Future Ideas
+
+- Additional enemy types
+- Elite undead variants
+- Multiple boss encounters
+- Equipment system
+- Experience and leveling
+- Procedural dungeons
+- Quest system
+- Inventory management
+
+## License
+
+MIT License
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -178,6 +242,18 @@ Fullscreen mode and camera tracking
 # Clones
 
 
+<img width="1920" height="1080" alt="143" src="https://github.com/user-attachments/assets/009d4e0b-324b-46a2-9890-938fd5939d69" />
+
+
+
+
+
+
+
+
+
+
+
 
 
 <img width="1920" height="1080" alt="087" src="https://github.com/user-attachments/assets/323f26f4-e853-4b28-9d45-39e095045f81" />
@@ -202,7 +278,6 @@ Fullscreen mode and camera tracking
 
 
 
-<img width="1920" height="1080" alt="044" src="https://github.com/user-attachments/assets/548049bc-2bf3-4a9b-a3b7-ce3dfd1d94d0" />
 
 
 
